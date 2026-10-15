@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PITCH BLACK INDUSTRIES · More money, or you pay nothing</title>
+    <meta name="description" content="Strategy, AI and execution for owners and operators in Sydney. AUD 1,500 short eval, or no win, no pay at 20% of the difference.">
+    <meta property="og:title" content="Pitch Black Industries · More money, or you pay nothing">
+    <meta property="og:description" content="AUD 1,500 short eval, or no win, no pay at 20% of the difference.">
+
+    <style>
+        /* Hedi Slimane / SLP Era Typography and Variables */
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --text-muted: #888888;
+            --accent-gold: #917c44;
+            --font-stack: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-stack);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 35mm Film Grain Overlay */
+        .film-grain{display:none}
+
+        /* Global Vignette to blend avant-garde photography smoothly into pitch black */
+        .vignette {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.98) 100%);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Fixed Global Navigation */
+        .home-btn {
+            position: fixed;
+            top: 4vh;
+            left: 5vw;
+            z-index: 1000;
+            color: var(--text-color);
+            font-family: var(--font-stack);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 0.4s ease;
+        }
+
+        .home-btn:hover {
+            color: var(--accent-gold);
+        }
+        .pbi-gallery-btn{position:fixed;top:24px;right:24px;z-index:100;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:0.32em;text-transform:uppercase;color:#917c44;border:1px solid #917c44;padding:14px 22px;text-decoration:none;transition:color .2s ease,border-color .2s ease,background-color .2s ease;}
+        .pbi-gallery-btn:hover{color:#000;background-color:#917c44;}
+
+        /* E-Book Scroll Container - using dvh for perfect mobile rendering */
+        .ebook-container {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+
+        .ebook-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .slide {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 10vw;
+            text-align: center;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        /* NatGeo Avant-Garde Photography Effect: Deep darks, high contrast, vivid color pop */
+        .bg-layer {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 1;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) contrast(1.4) saturate(1.4);
+            pointer-events: none;
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            max-width: 850px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            text-shadow: 0px 4px 15px rgba(0,0,0,0.9);
+        }
+
+        .content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HERO SLIDE SPECIFICS --- */
+        .hero-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 10;
+            width: 100%;
+            margin-top: 5vh;
+        }
+
+        .hero-line-1 {
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+            letter-spacing: 0.4em;
+            color: var(--text-color);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            /* Clamp ensures it dynamically scales to the screen size and NEVER breaks into two lines */
+            font-size: clamp(16px, 5vw, 60px);
+            white-space: nowrap;
+            letter-spacing: 0.05em;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .hero-line-3 {
+            font-size: clamp(0.6rem, 1.8vw, 0.8rem);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .fashion-quote {
+            position: absolute;
+            top: 50%;
+            right: 6vw;
+            transform: translateY(-50%) rotate(-4deg); /* editorial tilt, vertically centered */
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            color: var(--text-color);
+            text-align: left;
+            line-height: 1.4;
+            letter-spacing: 0.02em;
+            z-index: 20;
+            opacity: 0;
+            animation: fade-in-quote 2s ease-out 0.5s forwards;
+            text-shadow: 0px 4px 15px rgba(0,0,0,1);
+            max-width: 280px;
+        }
+
+        @keyframes fade-in-quote {
+            to { opacity: 1; }
+        }
+
+        /* General SLP Typography */
+        h2 {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            letter-spacing: 0.25em;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            font-size: 0.95rem;
+            font-weight: 400;
+            line-height: 2.2;
+            color: #aaaaaa;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .highlight {
+            color: var(--text-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.85rem;
+        }
+
+        a.inline-link {
+            display: inline-block;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-top: 1rem;
+            border-bottom: 1px solid var(--accent-gold);
+            transition: all 0.3s ease;
+            padding-bottom: 3px;
+        }
+
+        a.inline-link:hover {
+            color: var(--accent-gold);
+            border-bottom-color: var(--text-color);
+        }
+
+        /* High-Fashion Editorial Directory List */
+        .index-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            width: 100%;
+            margin-top: 3rem;
+        }
+
+        .index-item {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 0.6rem;
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+        .index-item:hover {
+            border-bottom-color: var(--accent-gold);
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .index-title {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-align: left;
+            transition: color 0.4s ease;
+            white-space: nowrap;
+        }
+
+        .index-title span {
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-right: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        /* ===== NINE ECOSYSTEMS: REAL 3D SPHERES + TESSERACT (4 AXES, 16 VERTICES, 8 CELLS) ===== */
+        /* Technique: each ecosystem node = <svg> with a radialGradient that owns the
+           sphere highlight.  The JS engine sets the gradient stop positions every frame
+           so the highlight stays LOCKED in screen-space while the underlying geometry
+           rotates.  A live "ambient" rim ring and an SVG-only rim shadow are layered on
+           top so the ball reads as a real, occluding sphere - not a sticker. */
+
+        :root {
+            --eco-bg:        #0b0a06;
+            --eco-base:      #ece8e1;
+            --eco-gold:      #917c44;
+            --eco-gold-dim:  rgba(145,124,68,0.55);
+            --eco-purple:    #45286c;
+            --eco-purple-h:  #58368a;
+            --eco-purple-a:  #321d4f;
+            --eco-purple-r:  rgba(123,80,184,0.55);
+        }
+
+        .ecosystem-3d-wrap {
+            position: relative;
+            width: 100%;
+            margin-top: 2.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.4rem;
+        }
+
+        /* The container that owns perspective - it does NOT rotate */
+        .ecosystem-3d {
+            position: relative;
+            width: min(640px, 92vw);
+            height: min(640px, 92vw);
+            perspective: 1300px;
+            perspective-origin: 50% 50%;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+        .ecosystem-3d.dragging { cursor: grabbing; }
+
+        /* Scene rotates with the user's drag - everything inside this div is in 3D */
+        .eco-scene {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+        }
+
+        /* Each "axis line" is a CSS div that lives in 3D.  We pre-build 16 of them
+           (one per 4D vertex of the tesseract).
+           The vertex <span> at the END of each axis is the tesseract corner marker. */
+        .eco-edge {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 0;
+            height: 0;
+            transform-style: preserve-3d;
+            pointer-events: none;
+        }
+
+        .eco-edge-line {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 0;
+            background: linear-gradient(90deg,
+                rgba(145,124,68,0) 0%,
+                rgba(145,124,68,0.40) 50%,
+                rgba(145,124,68,0) 100%);
+            transform-origin: 0 0;
+            will-change: transform, opacity;
+        }
+
+        /* Tesseract frame edges - thin gold lines rendered through the CSS engine.
+           "edge" = straight line segment between two 4D vertices.  The CSS engine
+           computes per-frame transforms: x and y from the projected endpoints,
+           length and angle from sqrt(dx^2 + dy^2) and atan2(dy,dx). */
+        .tess-edge {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1px;
+            height: 1px;
+            background: rgba(145,124,68,0.55);
+            transform-origin: 0 50%;
+            will-change: transform, opacity, background;
+            pointer-events: none;
+        }
+        .tess-edge.faint   { opacity: 0.30; background: rgba(145,124,68,0.30); }
+        .tess-edge.front   { background: rgba(236,232,225,0.75); opacity: 0.85; }
+        .tess-edge.back    { background: rgba(145,124,68,0.18); opacity: 0.50; }
+
+        /* Tesseract vertex marker - one per 4D vertex */
+        .tess-vert {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            margin-left: -6px;
+            margin-top: -6px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%,
+                rgba(236,232,225,0.95) 0%,
+                rgba(145,124,68,0.65) 45%,
+                rgba(60,40,18,0.55) 100%);
+            box-shadow: 0 0 6px rgba(145,124,68,0.55),
+                        inset -2px -2px 3px rgba(0,0,0,0.65),
+                        inset 1px 1px 2px rgba(236,232,225,0.55);
+            transform-origin: 50% 50%;
+            will-change: transform, opacity, filter;
+            pointer-events: none;
+        }
+
+        /* 4 axis pole labels - tiny gold text marks for the 4D cardinal directions */
+        .tess-pole-label {
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.42em;
+            text-transform: uppercase;
+            color: rgba(236,232,225,0.55);
+            white-space: nowrap;
+            transform-origin: 0 0;
+            will-change: transform, opacity;
+            pointer-events: none;
+            text-shadow: 0 0 6px rgba(0,0,0,0.9);
+        }
+
+        /* Each ecosystem node lives in 3D - the parent translate3d handles position.
+           The .eco-ball-svg inside is the SVG sphere whose gradient stops are
+           rewritten every frame based on the camera orientation. */
+        .eco-node {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 0;
+            height: 0;
+            transform-style: preserve-3d;
+            will-change: transform, z-index;
+            cursor: pointer;
+        }
+
+        /* Wrapper holding the visible ball.  Sized via JS (BASE_SIZE * wBoost). */
+        .eco-ball {
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: width, height, transform, filter;
+            transform-origin: 50% 50%;
+        }
+
+        /* The SVG itself owns the sphere.  The radialGradient stop offsets are
+           RECOMPUTED EVERY FRAME by the engine so the highlight stays glued to the
+           camera direction.  The non-linear multi-stop gradient imitates ambient
+           occlusion + diffuse + specular response without any 3D library. */
+        .eco-ball-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+            /* The SVG itself does NOT spin with the parent scene; it sits in screen
+               space so we can keep the highlight in screen space too.  The visual
+               rotation is faked by re-anchoring the radialGradient stops every frame. */
+            will-change: filter;
+        }
+
+        /* Each ball has a numeric label centered on top of it. */
+        .eco-node-index {
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: rgba(236,232,225,0.92);
+            pointer-events: none;
+            text-shadow: 0 0 4px rgba(0,0,0,0.9);
+            will-change: width, height, opacity;
+        }
+
+        .eco-tooltip {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 0;
+            height: 0;
+            transform-style: preserve-3d;
+            pointer-events: none;
+        }
+
+        .eco-tooltip-inner {
+            position: absolute;
+            left: 0;
+            top: 0;
+            min-width: 200px;
+            max-width: 240px;
+            padding: 10px 14px;
+            background: rgba(11,10,6,0.92);
+            border: 1px solid rgba(123,80,184,0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transform: translate(-50%, -130%);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        .eco-tooltip.visible .eco-tooltip-inner { opacity: 1; }
+
+        .eco-tooltip-name {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: #917c44;
+            margin-bottom: 4px;
+        }
+
+        .eco-tooltip-desc {
+            font-size: 9px;
+            line-height: 1.5;
+            color: rgba(236,232,225,0.72);
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            text-transform: lowercase;
+        }
+
+        .eco-tooltip-link {
+            font-size: 8px;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: #ece8e1;
+            border-top: 1px solid rgba(123,80,184,0.30);
+            padding-top: 6px;
+            display: inline-block;
+        }
+
+        .eco-slider-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            width: 100%;
+            max-width: 640px;
+        }
+
+        .eco-slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            width: 100%;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        .eco-slider-label {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.42em;
+            text-transform: uppercase;
+            color: rgba(236,232,225,0.65);
+        }
+
+        .eco-slider-value {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.28em;
+            color: #917c44;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .eco-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg,
+                rgba(123,80,184,0.15) 0%,
+                rgba(123,80,184,0.55) 50%,
+                rgba(123,80,184,0.15) 100%);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .eco-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%,
+                #ece8e1 0%,
+                #917c44 60%,
+                #45286c 100%);
+            box-shadow: 0 0 12px rgba(123,80,184,0.7),
+                        inset 0 0 4px rgba(0,0,0,0.4);
+            cursor: grab;
+            border: 1px solid rgba(236,232,225,0.4);
+        }
+
+        .eco-slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%,
+                #ece8e1 0%,
+                #917c44 60%,
+                #45286c 100%);
+            box-shadow: 0 0 12px rgba(123,80,184,0.7),
+                        inset 0 0 4px rgba(0,0,0,0.4);
+            cursor: grab;
+            border: 1px solid rgba(236,232,225,0.4);
+        }
+
+        .eco-slider-ticks {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 8px;
+            letter-spacing: 0.28em;
+            color: rgba(236,232,225,0.35);
+            text-transform: uppercase;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        .eco-legend {
+            font-size: 9px;
+            line-height: 1.7;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(236,232,225,0.45);
+            text-align: center;
+            max-width: 640px;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        .eco-legend strong {
+            color: #917c44;
+            font-weight: 700;
+        }
+
+        .eco-footnote {
+            font-size: 10px;
+            line-height: 1.7;
+            color: rgba(236,232,225,0.55);
+            letter-spacing: 0.06em;
+            text-align: center;
+            max-width: 700px;
+            margin-top: 0.4rem;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        .eco-footnote strong {
+            color: #917c44;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .eco-subtitle {
+            font-size: 11px;
+            line-height: 1.7;
+            letter-spacing: 0.22em;
+            color: rgba(236,232,225,0.55);
+            text-transform: uppercase;
+            text-align: center;
+            max-width: 700px;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        .eco-hint {
+            font-size: 8px;
+            letter-spacing: 0.42em;
+            color: rgba(145,124,68,0.65);
+            text-transform: uppercase;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin-top: 0.4rem;
+        }
+
+        .eco-tess-badge {
+            display: inline-block;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 8px;
+            letter-spacing: 0.42em;
+            color: rgba(145,124,68,0.85);
+            text-transform: uppercase;
+            border: 1px solid rgba(145,124,68,0.45);
+            padding: 3px 9px;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .ecosystem-3d {
+                width: 90vw;
+                height: 90vw;
+            }
+            .eco-subtitle { font-size: 9px; letter-spacing: 0.18em; }
+            .eco-legend { font-size: 8px; }
+            .eco-footnote { font-size: 9px; }
+        }
+
+        .index-desc {
+            color: #777777;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: lowercase;
+            text-align: right;
+            transition: color 0.4s ease;
+        }
+
+        /* Scroll Pulse */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 5vh;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            letter-spacing: 0.4em;
+            font-weight: 700;
+            color: #555;
+            text-transform: uppercase;
+            animation: pulse 2.5s infinite;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .disclaimer {
+            font-size: 0.65rem;
+            line-height: 1.8;
+            text-align: justify;
+            text-align-last: center;
+            color: #555;
+            margin-top: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .fashion-quote {
+                top: 50%;
+                right: 4vw;
+                max-width: 220px;
+                font-size: clamp(0.85rem, 2.6vw, 1rem);
+                transform: translateY(-50%) rotate(-4deg);
+            }
+            h2 { font-size: 1.1rem; }
+            p { font-size: 0.85rem; }
+            .slide { padding: 0 7vw; }
+            .index-item { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+            .index-desc { text-align: left; padding-left: 2.5rem; }
+            .home-btn { top: 3vh; left: 5vw; }
+        }
+    
+        .paper-index{margin-top:3.2rem;padding-top:2rem;border-top:1px solid rgba(212,175,55,.18)}
+        .paper-index h4{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;
+          color:rgba(236,232,225,.45);margin-bottom:1.6rem;font-weight:400}
+        .paper-row{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;align-items:baseline;
+          padding:.62rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+        .paper-desc{font-size:.82rem;color:rgba(236,232,225,.42);letter-spacing:.02em}
+        @media(max-width:640px){.paper-row{flex-direction:column;gap:.15rem}}
+
+        /* ---- INDEX (slide 2) ---- */
+        .idx{margin-top:2.6rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:2.6rem 3rem}
+        .idx-col h4{font-size:.66rem;letter-spacing:.44em;text-transform:uppercase;
+          color:rgba(212,175,55,.62);margin-bottom:1.05rem;font-weight:400}
+        .idx-col ol{list-style:none;counter-reset:i;margin:0;padding:0}
+        .idx-col li{counter-increment:i;font-size:.86rem;line-height:1.5;padding:.34rem 0;
+          color:rgba(236,232,225,.7);border-bottom:1px solid rgba(255,255,255,.045)}
+        .idx-col li::before{content:counter(i,decimal-leading-zero);margin-right:.8rem;
+          color:rgba(212,175,55,.4);font-size:.7rem;letter-spacing:.1em}
+        .idx-note{margin-top:3rem;font-size:.78rem;letter-spacing:.05em;color:rgba(236,232,225,.36);max-width:62ch}
+        /* ---- GALLERY SITEMAP ---- */
+        .gmap{margin-top:2.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2.8rem 3rem}
+        .gmap-sec h4{font-size:.66rem;letter-spacing:.44em;text-transform:uppercase;
+          color:rgba(212,175,55,.62);margin-bottom:1.15rem;font-weight:400}
+        .gmap-sec a{display:block;padding:.46rem 0;font-size:.88rem;color:rgba(236,232,225,.82);
+          text-decoration:none;border-bottom:1px solid rgba(255,255,255,.05);transition:color .3s,padding-left .3s}
+        .gmap-sec a:hover{color:#d4af37;padding-left:.42rem}
+        .gmap-sec a span{display:block;font-size:.72rem;color:rgba(236,232,225,.34);margin-top:.12rem}
+</style>
+
+    
+    <meta name="description" content="Pitch Black Industries is a human life-cycle enterprise. Three research arms - neurodivergence support, poverty reduction and suicide reduction - funded by owned, cash-generating businesses rather than grants or fees. Sydney, Australia.">
+<script src="/_pbi/player.js" defer></script>
+<link rel="stylesheet" href="/_pbi/world.css">
+<script src="/_pbi/pb-touch.js" defer></script><script src="/_pbi/world.js" defer></script>
+    <style id="pbi-profile-intro">
+        /* 25 Sep 2026: sales hook. Two opaque black slides before the sky; stars appear on slide 3. */
+        #void, #profile, html.pbi-world-on #void, html.pbi-world-on #profile { background-color: #000 !important; z-index: 6; }
+        #void .content, #profile .content { opacity: 1; transform: none; text-shadow: none; max-width: 1040px; width: 100%; }
+        .pbi-k { font-size: 10px; letter-spacing: .42em; text-transform: uppercase; color: rgba(251,249,241,.5); padding-left: .42em; }
+        .pbi-hook { margin: 2.2rem 0 1.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; line-height: .98;
+            font-size: clamp(2.1rem, 7.4vw, 6.4rem); color: #FBF9F1; }
+        .pbi-hook span { color: #c0392b; }
+        .pbi-sub { font-size: clamp(.72rem, 1.3vw, .9rem); letter-spacing: .16em; text-transform: uppercase; line-height: 1.9; color: rgba(251,249,241,.78); max-width: 44rem; margin: 0 auto; text-wrap: balance; }
+        .pbi-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 2.4rem; }
+        .pbi-btn { display: inline-block; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; text-decoration: none; padding: 17px 24px 17px 28px;
+            border: 1px solid rgba(251,249,241,.6); color: #FBF9F1; transition: color .3s ease, background-color .3s ease, border-color .3s ease; }
+        .pbi-btn.solid { background: #FBF9F1; color: #000; border-color: #FBF9F1; }
+        .pbi-btn:hover, .pbi-btn:focus-visible { background: #8b1e1e; border-color: #8b1e1e; color: #FBF9F1; outline: none; }
+        .pbi-intro-scroll { position: absolute; bottom: 5vh; left: 50%; transform: translateX(-50%); font-size: 9px; letter-spacing: .42em; text-transform: uppercase; color: rgba(251,249,241,.32); padding-left: .42em; }
+        .pbi-menu { list-style: none; margin: 1.8rem auto 0; text-align: left; border-top: 1px solid rgba(251,249,241,.14); }
+        .pbi-menu li { display: grid; grid-template-columns: 2.2rem 1fr auto; column-gap: 1.2rem; align-items: baseline; padding: 1.05rem 0; border-bottom: 1px solid rgba(251,249,241,.14); }
+        .pbi-menu .n { font-size: 10px; letter-spacing: .2em; color: rgba(251,249,241,.4); }
+        .pbi-menu .t { font-size: clamp(.95rem, 1.9vw, 1.35rem); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #FBF9F1; }
+        .pbi-menu .p { font-size: clamp(.72rem, 1.3vw, .9rem); letter-spacing: .14em; text-transform: uppercase; color: #FBF9F1; text-align: right; white-space: nowrap; }
+        .pbi-menu .d { grid-column: 2 / 4; margin-top: .35rem; font-size: clamp(.66rem, 1.05vw, .78rem); letter-spacing: .12em; text-transform: uppercase; line-height: 1.7; color: rgba(251,249,241,.62); }
+        .pbi-also { margin-top: 1.4rem; font-size: clamp(.62rem, 1vw, .74rem); letter-spacing: .16em; text-transform: uppercase; line-height: 1.9; color: rgba(251,249,241,.5); }
+        #profile .pbi-ctas { margin-top: 1.8rem; }
+        @media (max-width: 640px) {
+            .pbi-hook { margin: 1.6rem 0 1.2rem; }
+            .pbi-ctas { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 1.8rem; }
+            .pbi-btn { text-align: center; padding: 15px 16px; letter-spacing: .24em; }
+            .pbi-menu { margin-top: 1rem; }
+            .pbi-menu li { grid-template-columns: 1.6rem 1fr auto; column-gap: .7rem; padding: .7rem 0; }
+            .pbi-menu .d { line-height: 1.5; letter-spacing: .08em; }
+            .pbi-also { margin-top: .9rem; line-height: 1.6; }
+            #profile .pbi-ctas { flex-direction: row; margin-top: 1rem; }
+            #profile .pbi-btn { flex: 1; font-size: 10px; padding: 13px 8px; letter-spacing: .16em; }
+            #profile .pbi-k { display: none; }
+        }
+        @media (max-height: 700px) and (max-width: 640px) {
+            .pbi-menu .d { display: none; }
+            .pbi-sub { font-size: .66rem; }
+        }
+    </style>
+
+
+    <style id="pbi-hero-fix">
+        /* 24 Sep 2026: hero quote no longer floats over the title; everything flows top to bottom */
+        #hero { justify-content: center; gap: 0; }
+        #hero .hero-center { order: 1; margin-top: 0; }
+        #hero .fashion-quote { order: 2; position: relative; top: auto; right: auto; transform: rotate(-2deg);
+            max-width: 34rem; margin: 2.4rem auto 0; text-align: center; font-size: clamp(.95rem, 1.6vw, 1.15rem); line-height: 1.45; }
+        #hero .paper-index { order: 3; margin-top: 2.2rem; padding-top: 1.4rem; max-width: 40rem; }
+        #hero .scroll-indicator { bottom: 2.5vh; }
+        @media (max-width: 768px) {
+            #hero .fashion-quote { transform: rotate(-2deg); max-width: 86vw; margin-top: 1.8rem; font-size: .92rem; }
+            #hero .paper-index { margin-top: 1.6rem; padding-top: 1rem; }
+            #hero .paper-index h4 { margin-bottom: .6rem; }
+            #hero .hero-line-1 { letter-spacing: .28em; }
+        }
+            @media (max-height: 700px) {
+            #hero .hero-line-1 { font-size: .62rem; margin-bottom: .6rem; }
+            #hero .fashion-quote { font-size: .8rem; margin-top: 1.1rem; line-height: 1.35; }
+            #hero .paper-index { margin-top: 1rem; padding-top: .7rem; }
+        }
+</style>
+
+    <style id="pbi-player-room">
+        /* 25 Sep 2026: NVIDIA badge moved right so the album player owns bottom-left; lifted above the full-width player on phones */
+        .pbi-nvidia-inception--floating { left: 16px !important; right: auto !important; bottom: 104px !important; }
+        elevenlabs-convai { bottom: 16px !important; right: 16px !important; }
+        @media (max-width: 640px) {
+            .pbi-nvidia-inception--floating { display: none !important; }
+            elevenlabs-convai { bottom: 76px !important; right: 10px !important; }
+        }
+    </style>
+
+</head>
+</head>
+<body>
+
+    <!-- film grain removed 13 Aug 2026, crystal clear -->
+    <div class="vignette"></div>
+
+    <a href="#" class="home-btn" onclick="document.querySelector('.ebook-container').scrollTo({top: 0, behavior: 'smooth'}); return false;">Home</a>
+    <a href="https://black.gallery/" target="_blank" rel="noopener" class="pbi-gallery-btn">ENTER THE ATLAS →</a>
+
+    <div class="ebook-container">
+
+        <section class="slide" id="void" aria-label="Pitch Black Industries">
+            <div class="content visible">
+                <div class="pbi-k">Pitch Black Industries · Sydney</div>
+                <h2 class="pbi-hook">More money.<br><span>Or you pay nothing.</span></h2>
+                <p class="pbi-sub">Strategy, AI and execution for owners and operators.<br>No win, no pay: 20% of the difference, only if there is one.</p>
+                <div class="pbi-ctas">
+                    <a class="pbi-btn solid" href="mailto:0@black.industries?subject=Short%20eval%20(AUD%201%2C500)&body=Business%3A%0APhone%3A%0AWhat%20I%20want%20more%20money%20from%3A">Book a AUD 1,500 eval</a>
+                    <a class="pbi-btn" href="#profile" onclick="document.getElementById('profile').scrollIntoView({behavior:'smooth'});return false;">What we sell</a>
+                </div>
+            </div>
+            <div class="pbi-intro-scroll">Scroll</div>
+        </section>
+
+        <section class="slide" id="profile" aria-label="What we sell">
+            <div class="content">
+                <div class="pbi-k">What we sell</div>
+                <ul class="pbi-menu">
+                    <li><span class="n">01</span><span class="t">Short eval</span><span class="p">AUD 1,500</span><span class="d">Three hours with you. Sixty hours of AI council. One written answer: the fastest way to more money.</span></li>
+                    <li><span class="n">02</span><span class="t">Long eval</span><span class="p">AUD 3,000</span><span class="d">Eight hours with you. For larger or more complex enterprises.</span></li>
+                    <li><span class="n">03</span><span class="t">No win, no pay</span><span class="p">20% of upside</span><span class="d">Nothing up front. Baseline agreed in writing. We are paid from the gain, or not at all.</span></li>
+                    <li><span class="n">04</span><span class="t">AI staff</span><span class="p">Quoted</span><span class="d">Reception, sales and admin agents that answer 24/7. Live at hera.garter.app.</span></li>
+                </ul>
+                <div class="pbi-also">Also: grants, rent reduction, finance structuring, supply sourcing, IGI diamonds 1 to 16 ct, backlit onyx.</div>
+                <div class="pbi-ctas">
+                    <a class="pbi-btn solid" href="tel:+61451700056">Call 0451 700 056</a>
+                    <a class="pbi-btn" href="/pitch-black-industries-profile.pdf" target="_blank" rel="noopener">Company profile</a>
+                </div>
+            </div>
+            <div class="pbi-intro-scroll">Scroll</div>
+        </section>
+
+        <section class="slide" id="hero">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1465146344425-aa76918fca47?auto=format&fit=crop&w=1200&q=80');"></div>
+
+            <div class="fashion-quote">
+                "Hey. Yeah, you.<br>Let's do some good today.<br>Let's start a revolution."<br><br>"Today you'll type that email<br> and come to Garter HQ.<br>Today we'll cure some poverties and cure some deaths.<br>Don't believe me?<br>Come and prove me wrong."
+            </div>
+
+            <div class="content hero-center visible">
+                <div class="hero-line-1">Darkest nights. Brightest stars.</div>
+                <h1 class="hero-title">PITCH BLACK INDUSTRIES</h1>
+                <div class="hero-line-3">A neurodivergent collective network</div>
+            </div>
+
+            <div class="scroll-indicator">Scroll</div>
+        
+                <div class="paper-index">
+                  <h4>The Papers <span class="paper-count">· 8 ·</span></h4>
+                    <div class="paper-row">
+                      <span class="paper-desc">the library of eight - new: <a href="https://quasipaper.black.industries/sr-04/" class="inline-link" target="_blank">The Thirteen Verdicts</a>, the black hole star paper · full index one section below</span>
+                    </div>
+                </div>
+</section>
+
+        
+<section class="slide" id="papers">
+          <div class="inner" tabindex="0" role="region" aria-label="Research notes and paper library"><style id="research-preprint-style">/* Public preprints on the existing page after the landing page. */
+        #papers { padding-top: 6rem; padding-bottom: 7rem; }
+        #papers > .inner {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 850px;
+            max-height: 100%;
+            overflow-y: auto;
+            padding: 4px 8px;
+            scrollbar-width: thin;
+            scrollbar-color: #888 transparent;
+        }
+        #papers > .inner:focus-visible { outline: 1px solid #aaa; outline-offset: 4px; }
+        #papers .preprint-notes {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,.16);
+            text-align: left;
+        }
+        #papers .preprint-notes h2 {
+            margin: 0 0 .5rem;
+            color: #aaa;
+            font-size: .75rem;
+            font-weight: 400;
+            line-height: 1.6;
+            letter-spacing: .32em;
+        }
+        #papers .preprint-notes p {
+            margin-bottom: .875rem;
+            color: #aaa;
+            font-size: .875rem;
+            line-height: 1.6;
+        }
+        #papers .preprint-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .375rem 2rem;
+            margin: 0;
+            padding-left: 1rem;
+            list-style: disc;
+        }
+        #papers .preprint-list li { min-width: 0; padding-left: .125rem; color: #aaa; }
+        #papers .preprint-list a {
+            display: block;
+            padding: .125rem 0;
+            color: #ccc;
+            font-size: .875rem;
+            font-weight: 400;
+            line-height: 1.6;
+            letter-spacing: .02em;
+            overflow-wrap: anywhere;
+            text-decoration: underline;
+            text-decoration-color: #888;
+            text-underline-offset: .2em;
+        }
+        #papers .preprint-list a:hover { color: #fff; text-decoration-color: currentColor; }
+        #papers .preprint-list a:focus-visible { outline: 1px solid #fff; outline-offset: 3px; }
+        @media (max-width: 640px) { #papers .preprint-list { grid-template-columns: minmax(0, 1fr); } }</style>
+<div class="preprint-notes">
+              <h2 id="preprint-notes-title">Research notes</h2>
+              <p>Eleven public preprints, freely available.</p>
+              <ul class="preprint-list" aria-labelledby="preprint-notes-title">
+                <li><a href="https://doi.org/10.5281/zenodo.22553223" target="_blank" rel="noopener noreferrer">The Hecate consciousness census</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.22553561" target="_blank" rel="noopener noreferrer">The formula of consciousness</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.22314150" target="_blank" rel="noopener noreferrer">Atomic corrections to a CSL radiation bound</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.22314154" target="_blank" rel="noopener noreferrer">A black-hole-star consistency ledger</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.22638949" target="_blank" rel="noopener noreferrer">Augmenting the human intellect</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.22314152" target="_blank" rel="noopener noreferrer">Augmenting the machine intellect</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.22349108" target="_blank" rel="noopener noreferrer">ARC-AGI-2: The frontier is the method</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.22349110" target="_blank" rel="noopener noreferrer">ARC-AGI-3: The graph remembers</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.22349115" target="_blank" rel="noopener noreferrer">The variance thesis</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.22750601" target="_blank" rel="noopener noreferrer">Polygenic risk scoring in forensic psychiatry</a></li>
+                
+                <li><a href="https://doi.org/10.5281/zenodo.22666734" target="_blank" rel="noopener noreferrer">Accuracy is not mortality</a></li>
+              </ul>
+            </div>
+            <div class="eyebrow"><span class="dot"></span><span>THE LIBRARY · GROUPED</span></div>
+            <h2 class="slide-title">PAPERS BY CATEGORY</h2>
+            <p class="slide-sub">Eight papers, three shelves. The fourth is being written.</p>
+
+            <div class="paper-group-label">COSMOLOGY · THE BLACK HOLE STAR</div>
+            <div class="paper-index">
+              <div class="paper-row">
+                <span class="paper-desc"><a href="https://quasipaper.black.industries/sr-04/" class="inline-link" target="_blank">SR-04 · The Thirteen Verdicts</a> — seven theories held, six fell · new</span>
+              </div>
+              <div class="paper-row">
+                <span class="paper-desc"><a href="https://whitepaper.holestar.black/sr-01/" class="inline-link" target="_blank">SR-01 · What the Black Hole Star Entails</a> — the founder&#x27;s first reading · 13 pages</span>
+              </div>
+              <div class="paper-row">
+                <span class="paper-desc"><a href="https://whitepaper.holestar.black/sr-02/" class="inline-link" target="_blank">SR-02 · Quasi-Star Physics and Cosmology</a> — the long-form unpacking · 24 pages</span>
+              </div>
+            </div>
+
+            <div class="paper-group-label">VENTURE · RESEARCH · CAPITAL</div>
+            <div class="paper-index">
+              <div class="paper-row">
+                <span class="paper-desc"><a href="https://whitepaper.black.industries/" class="inline-link" target="_blank">The Whitepaper</a> — neurodivergence support and the operating doctrine for cognitive outliers</span>
+              </div>
+              <div class="paper-row">
+                <span class="paper-desc"><a href="https://greenpaper.black.industries/" class="inline-link" target="_blank">The Greenpaper</a> — poverty reduction and asymmetric alpha · 100 methods</span>
+              </div>
+              <div class="paper-row">
+                <span class="paper-desc"><a href="https://blackpaper.black.industries/" class="inline-link" target="_blank">The Blackpaper</a> — suicide reduction research</span>
+              </div>
+              <div class="paper-row">
+                <span class="paper-desc"><a href="https://redpaper.black.industries/" class="inline-link" target="_blank">The Redpaper</a> — the variance thesis · neurodivergent manifesto</span>
+              </div>
+              <div class="paper-row">
+                <span class="paper-desc"><a href="https://herapaper.black.industries/" class="inline-link" target="_blank">The Herapaper</a> — the fleet doctrine · Hera&#x27;s whitepaper</span>
+              </div>
+              <div class="paper-row">
+                <span class="paper-desc"><a href="https://storypaper.black.industries/" class="inline-link" target="_blank">The Storypaper</a> — the escape room</span>
+              </div>
+              <div class="paper-row">
+                <span class="paper-desc"><a href="https://phdpaper.black.industries/" class="inline-link" target="_blank">The Phdpaper</a> — the forensic genomics instrument</span>
+              </div>
+              <div class="paper-row">
+                <span class="paper-desc"><a href="https://pitchpaper.black.industries/" class="inline-link" target="_blank">The Pitchpaper</a> — the venture thesis and the numbers</span>
+              </div>
+            </div>
+
+            <div class="paper-group-label">CONSCIOUSNESS · SENTIENCE · HUMAN AUGMENTATION</div>
+            <div class="paper-index">
+              <div class="paper-row">
+                <span class="paper-desc" style="opacity:.45">Space held — the consciousness, sentience and human augmentation series lands here tonight.</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+        <section class="slide" id="index">
+            <div class="content">
+                <h3>Contents</h3>
+                <h2>What is in this document</h2>
+                <div class="idx">
+                  <div class="idx-col">
+                    <h4>The Argument</h4>
+                    <ol>
+                      <li>The nine ecosystems</li><li>The heart of the matter</li>
+                      <li>The roots of friction</li><li>Cognitive arbitrage</li>
+                      <li>The power of divergence</li><li>The foundation</li>
+                    </ol>
+                  </div>
+                  <div class="idx-col">
+                    <h4>The Arms</h4>
+                    <ol>
+                      <li>Black Box</li><li>Black Star</li><li>Black Garter</li>
+                      <li>Black Fireflies</li><li>Black Rose</li><li>Black Light</li>
+                      <li>Black Scholes</li><li>Black Sheep</li><li>Black Caiman</li>
+                    </ol>
+                  </div>
+                  <div class="idx-col">
+                    <h4>The Research</h4>
+                    <ol>
+                      <li>Whitepaper, neurodivergence</li><li>Greenpaper, poverty</li>
+                      <li>Blackpaper, suicide</li><li>Redpaper, variance</li>
+                      <li>Storypaper, the escape room</li><li>Phdpaper, the instrument</li>
+                      <li>Pitchpaper, the numbers</li>
+                    </ol>
+                  </div>
+                  <div class="idx-col">
+                    <h4>The Ask</h4>
+                    <ol>
+                      <li>Geographic arbitrage</li><li>Asymmetric horizons</li>
+                      <li>An invitation to build</li><li>Sit at our table</li>
+                      <li>Regulatory notice</li>
+                    </ol>
+                  </div>
+                </div>
+                <p class="idx-note">Three research arms at the centre. Nine cash-generating
+                  arms around them, paying for the research so it never has to ask anyone
+                  for permission.</p>
+            </div>
+        </section>
+
+        
+<section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content" style="max-width: 900px; width: 100%;">
+                <h3>Directory</h3>
+                <h2>The Nine Ecosystems</h2>
+
+                <div class="ecosystem-3d-wrap">
+                    <div class="eco-subtitle"><span class="eco-tess-badge">2⁴ = 16 vertices</span>Four axes, two directions each. Sixteen vertices, thirty-two edges, eight cells. The hypercube holds the empire. Drag to rotate the tesseract frame.</div>
+
+                    <div class="ecosystem-3d" id="ecosystem-3d">
+                        <div class="eco-scene" id="eco-scene">
+                            <!-- Populated by JS:
+                                 - 32 tesseract edges (.tess-edge)
+                                 - 16 tesseract vertices (.tess-vert)
+                                 - 8 axis pole labels (+/- X/Y/Z/W)
+                                 - 9 ecosystem nodes (real 3D SVG spheres)
+                            -->
+                            <div id="eco-frame"></div>
+                            <div id="eco-nodes"></div>
+                            <div id="eco-tooltips"></div>
+                        </div>
+                    </div>
+
+                    <div class="eco-slider-wrap">
+                        <div class="eco-slider-header">
+                            <span class="eco-slider-label">W-Axis: Lifestyle &amp; Expression</span>
+                            <span class="eco-slider-value" id="eco-slider-value">0.50</span>
+                        </div>
+                        <input type="range" min="0" max="1" step="0.01" value="0.5" class="eco-slider" id="eco-slider" aria-label="Lifestyle axis intensity">
+                        <div class="eco-slider-ticks">
+                            <span>Asset</span>
+                            <span>Disciplined</span>
+                            <span>Expressive</span>
+                        </div>
+                    </div>
+
+                    <div class="eco-legend">
+                        <strong>16 Octants</strong> = +/- X (Medical) &nbsp; -> &nbsp; +/- Y (Finance) &nbsp; -> &nbsp; +/- Z (Intelligence) &nbsp; -> &nbsp; +/- W (Lifestyle)
+                    </div>
+
+                    <div class="eco-footnote">
+                        <strong>How to read:</strong> Each of the four axes has two poles (positive and negative), giving 2^4 = 16 cells in the 4D hypercube. The corner of every cell is a tesseract vertex (visible as a small gold sphere). Drag to spin the frame and reveal each octant. <strong>9 black ecosystems</strong> live inside this hypercube.
+                    </div>
+
+                    <div class="eco-hint">drag to rotate &nbsp; | &nbsp; hover to reveal &nbsp; | &nbsp; click to open</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1505533054608-72534575fb95?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h2>The Heart of the Matter</h2>
+                <p>Our enterprise was thoughtfully built to look directly at one of life's most profound vulnerabilities: the premature exhaustion of the human spirit.</p>
+                <p>While mortality is an eventual certainty, a heartbreaking amount of early loss is driven by systemic pressures. Globally, over 700,000 beautiful souls succumb to despair annually. Countless more endure a silent attrition - diminished by overwork, financial anxiety, and the ache of feeling they do not belong.</p>
+                <p>These intense stressors compound, weakening the body and mind. We believe this is not just a clinical tragedy, but a deeply structural problem waiting to be gracefully solved.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h2>The Roots of Friction</h2>
+                <p>Through rigorous, compassionate observation, we have traced this modern distress to two primary axes.</p>
+                <p>First, the sheer, systemic difficulty of generating comforting, resilient wealth in a highly complex modern economy.</p>
+                <p>Second, the societal friction experienced by cognitive outliers. For the roughly twenty percent of humanity navigating the world with wonderfully divergent physical brain structures, hormones, and neural synapses, standard frameworks can feel rigid and unforgiving.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1544256718-3bcf237f3974?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h3>Our Methodology</h3>
+                <h2>Cognitive Arbitrage</h2>
+                <p>To elegantly untangle these formidable global issues, conventional cognition is not enough. We actively seek out extreme cognitive outliers and neurodivergent minds.</p>
+                <p>By providing bespoke educational materials and a deeply supportive environment, we help each other gently cover our vulnerabilities. In doing so, we address employment inequalities, compensating exceptionally well to allow true, unhindered brilliance to flourish.</p>
+                <a href="https://cognitive.black.industries/" class="inline-link" target="_blank">cognitive.black.industries</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h2>The Power of Divergence</h2>
+                <p>Reflecting recent institutional insights by Goldman Sachs, we have witnessed a beautiful phenomenon: when we teach one another how to support our blind spots, our collective strengths shine brilliantly.</p>
+                <p>With structured care, traits historically pathologized - even those heavily stigmatized, from complex personality spectrums to machiavellianism, bipolar, or schizophrenic traits - transform into astonishingly positive societal assets. They foster profound morality, kindness, and innovative prosperity.</p>
+                 <a href="https://whitepaper.black.industries/" class="inline-link" target="_blank">whitepaper.black.industries</a>
+            </div>
+        </section>
+
+        <section class="slide" id="foundation">
+            <div class="content">
+                <h3>The Foundation</h3>
+                <h2>A research house that owns its own funding</h2>
+                <p>Pitch Black Industries is a human life-cycle enterprise. Three research
+                   arms sit at the centre of it, and everything else exists to pay for them.</p>
+                <p><strong>Whitepaper</strong> - neurodivergence support and the operating
+                   doctrine for cognitive outliers. <strong>Greenpaper</strong> - poverty
+                   reduction and quantitative finance, one hundred high-return low-risk
+                   methods to lift people out of it. <strong>Blackpaper</strong> - suicide
+                   reduction, one hundred methods to directly cut deaths, on a PhD pathway.</p>
+                <p>Alongside them runs a seven-iteration capability programme in applied AI,
+                   from persistent ambient memory through to autonomous long-horizon
+                   judgement. One iteration is shipping, three are in trial, the terminal
+                   programme is in build. Member of the NVIDIA Inception programme.</p>
+                <p>The nine arms that follow are not a diversification story. They are the
+                   balance sheet that lets the research be published without asking anyone
+                   for permission, and without an outcome anybody paid for.</p>
+                <a href="https://whitepaper.black.industries/" class="inline-link"
+                   target="_blank">the papers</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-UPvdDvNprT4?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h3>01. Strategy &amp; Restructuring</h3>
+                <h2>Black Box</h2>
+                <p>Alleviating financial suffering requires elite strategy. Black Box applies foundational restructuring and quantitative modelling.</p>
+                <p>Our mandate is the graceful disentanglement of complex corporate problems - optimizing asset development, safely maximizing yields, and tripling operational efficiency through proven, mathematical frameworks.</p>
+                <a href="https://box.black.industries/" class="inline-link" target="_blank">box.black.industries</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1478719059408-592965723cbc?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h3>Geographic Arbitrage</h3>
+                <h2>The Five-Year Horizon</h2>
+                <p>As property growth in many international markets begins to gently slow down, our data models project Sydney to maintain a profoundly resilient five-year horizon. For those seeking to gracefully liquidate stagnant offshore assets and relocate capital here, our unit trusts serve as a meticulously modeled sanctuary.</p>
+
+                <p style="margin-top: 2rem;"><span class="highlight">Intelligence Augmentation:</span> We gently refuse to let artificial intelligence replace the human soul. Instead, we architect it into Intelligence Augmentation (IA) - systems designed purely to amplify human capabilities, granting us the ultimate modern luxury: the gift of time.</p>
+
+                <a href="https://5years.black.industries/" class="inline-link" style="margin-right: 25px;" target="_blank">5years.black.industries</a>
+                <a href="https://ia.black.industries/" class="inline-link" target="_blank">ia.black.industries</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h2>Asymmetric Horizons</h2>
+                <p>One of the rarest comforts in life is an opportunity that offers highly resilient upside while rigorously mitigating downside. We have mathematically mapped 55 of them.</p>
+                <p>Driven by a neurodivergent architecture that naturally visualizes data in four dimensions, and a comforting aversion to unhedged risk, we structure our operational capital using a Barbell methodology. We perfectly balance hyper-conservative foundational assets with specialized, mathematically hedged progression.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-QanGNyvE-UM?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h3>02 & 03. The Portfolios</h3>
+                <h2>Black Star & Black Garter</h2>
+                <p><span class="highlight">Black Star Properties:</span> Our Quantitative High Yield Properties Unit Trust. A meticulously modeled framework focusing on co-living architectures and strategic development.</p>
+                <a href="https://star.black.industries/" class="inline-link" style="margin-right: 25px;" target="_blank">star.black.industries</a>
+                <p style="margin-top: 2.5rem;"><span class="highlight">Black Garter Holdings:</span> Our Specialized Asset Unit Trust. Directing institutional-grade oversight and mathematical precision into highly restricted, resilient asset sectors.</p>
+                <a href="https://garter.black.industries/" class="inline-link" target="_blank">garter.black.industries</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1574088926071-7fc000782071?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h2>Pure Alignment</h2>
+                <p>Guided by inherent traits of moral OCD, we hold a gentle but firm aversion to the industry standard of unearned wealth extraction. We categorically refuse to charge conventional 5% or 10% baseline management fees.</p>
+                <p>Instead, operating purely on a hedge-fund alignment philosophy, we implement a strict 8% target annual hurdle rate. For any profit successfully generated above this baseline, we humbly take a fifth (20%), and you comfortably retain four-fifths (80%). This is our core mandate: win-win mathematics with altruism gracefully positioned above profit.</p>
+                <a href="https://fees.black.industries/" class="inline-link" target="_blank">fees.black.industries</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1588693710771-5509a25bdfeb?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h2>Compassion in Practice</h2>
+                <p>To securely fund our expansive clinical and educational research, we purposefully operate within high-margin sectors. One such sector - the restricted adult industry - holds a uniquely high concentration of brilliant, neurodivergent professionals.</p>
+                <p>Over the past fourteen years, we have quietly and steadily integrated comprehensive mental health education, dignity, and structured operational safety into this space across Sydney.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-9LdB5vVZyz0?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h3>04 & 05. Progressive Services</h3>
+                <h2>Black Fireflies & Black Rose</h2>
+                <p><span class="highlight">Black Fireflies Network:</span> Specialized Business Management and Operations. Providing discreet, ethical logistics and operational architecture for specialized funds.</p>
+                <a href="https://fireflies.black.industries/" class="inline-link" style="margin-right: 25px;" target="_blank">fireflies.black.industries</a>
+                <p style="margin-top: 2.5rem;"><span class="highlight">Black Rose:</span> Bespoke Consulting and HR Services. Ensuring our specialized service providers are wrapped in world-class psychological safety and wellness protocols.</p>
+                <a href="https://rose.black.industries/" class="inline-link" target="_blank">rose.black.industries</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-AFqvTSQg_x4?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h3>06. The Retail Arm</h3>
+                <h2>Black Light Luminescence</h2>
+                <p>Occasionally, our expansive sourcing networks unveil opportunities to democratize true elegance.</p>
+                <p>Black Light Luminescence sources the absolute finest, IGI-certified loose diamonds and breathtaking backlit onyx stones. We pair uncompromised luxury with absolute market efficiency, offering direct wholesale pricing and a local price-match guarantee minus ten percent.</p>
+                <a href="https://light.black.industries/" class="inline-link" target="_blank">light.black.industries</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1533552755457-5b48eb1b12b2?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h3>07 & 08. The Academic Heart</h3>
+                <h2>Black Scholes & Black Sheep</h2>
+                <p><span class="highlight">Black Scholes Quantum:</span> Our dedicated institute for financial research, academically modeling the frontiers of AI, LLMs, derivatives, and quantitative mathematics.</p>
+                <a href="https://scholes.black.industries/" class="inline-link" style="margin-right: 25px;" target="_blank">scholes.black.industries</a>
+                <p style="margin-top: 2.5rem;"><span class="highlight">Black Sheep Divergents:</span> Our profoundly personal clinical research arm. Dedicated to quantitative psychology, genomics, the preservation of outlier minds, and direct protocols for suicide reduction.</p>
+                <a href="https://sheep.black.industries/" class="inline-link" target="_blank">sheep.black.industries</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-wxF90rF6lSc?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h3>09. The Conservatory</h3>
+                <h2>Black Caiman Conservatory</h2>
+                <p>True empathy extends gracefully beyond the human sphere. The non-typical animals of our world require delicate sanctuary, too.</p>
+                <p>Black Caiman Conservatory operates as our specialized herpetology research arm. It is dedicated to the ethical breeding, safe training, relocation, and compassionate rehabilitation of crocodilians and pythons.</p>
+                <a href="https://cute.black.industries/" class="inline-link" target="_blank">cute.black.industries</a>
+            </div>
+        </section>
+
+        <section class="slide" id="gallery">
+            <div class="content">
+                <h3>The Wider Network</h3>
+                <h2>Black Gallery</h2>
+                <p>The network for cognitive outliers, built in public. Eight surfaces, a
+                   record, the papers, and the door in.</p>
+                <div class="gmap">
+                  <div class="gmap-sec">
+                    <h4>The Eight Surfaces</h4>
+                    <a href="https://hyperfocus.black.gallery/" target="_blank">Hyperfocus<span>applied psychological research</span></a>
+                    <a href="https://hyperliminal.black.gallery/" target="_blank">Hyperliminal<span>simulated consciousness</span></a>
+                    <a href="https://hyperaugment.black.gallery/" target="_blank">Hyperaugment<span>human augmentation</span></a>
+                    <a href="https://hyperluminous.black.gallery/" target="_blank">Hyperluminous<span>the colour of nothing</span></a>
+                    <a href="https://hypernova.black.gallery/" target="_blank">Hypernova<span>the Black Garter</span></a>
+                    <a href="https://hypermassive.black.gallery/" target="_blank">Hypermassive<span>the quiet architecture of light</span></a>
+                    <a href="https://viperrose.black.gallery/" target="_blank">Viper Rose<span>adult industry network</span></a>
+                    <a href="https://black-sheep-careers.black.gallery/" target="_blank">Black Sheep Divergents<span>cognitive outlier research</span></a>
+                  </div>
+                  <div class="gmap-sec">
+                    <h4>The Record</h4>
+                    <a href="https://album.black.gallery/" target="_blank">Darkest Nights, Brightest Stars<span>the album</span></a>
+                    <a href="https://music.black.gallery/" target="_blank">Thirty-two tracks<span>out now</span></a>
+                  </div>
+                  <div class="gmap-sec">
+                    <h4>Papers On The Gallery</h4>
+                    <a href="https://whitepaper.black.industries/" target="_blank">Whitepaper<span>neurodivergence</span></a>
+                    <a href="https://greenpaper.black.gallery/" target="_blank">Greenpaper<span>poverty reduction</span></a>
+                    <a href="https://blackpaper.black.gallery/" target="_blank">Blackpaper<span>suicide reduction</span></a>
+                  </div>
+                  <div class="gmap-sec">
+                    <h4>Join</h4>
+                    <a href="https://careers.black.gallery/" target="_blank">Careers<span>black sheep divergents</span></a>
+                  </div>
+                </div>
+                <a href="https://black.gallery/" class="inline-link" target="_blank">black.gallery</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1492138865610-1e5f8f8702c2?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h2>An Invitation to Build</h2>
+                <p>We have engineered robust pathways to ease the burdens of early mortality and gently dismantle the architectures of financial distress.</p>
+                <p>We currently hold fifty-five beautifully modeled concepts, yet we lack the requisite human alignment and capital to execute them all concurrently.</p>
+                <p>We do not ask for donations. We are proposing a profound partnership. We ask: what magnificent things can we build together, that we could never build alone?</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1501045661006-fcebe0257c3f?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="content">
+                <h2>Sit At Our Table</h2>
+                <p>Whether your contribution is intellectual capital, developmental experience, strategic funding, moral guidance, labor hours, or emotional support - if this thesis resonates with your spirit, we warmly invite you to step forward.</p>
+                <a href="mailto:hello@black.industries" class="inline-link" style="font-size: 1.1rem; margin: 1.5rem 0; border-bottom: none; font-weight: 700;">hello@black.industries</a>
+                <p style="font-size: 0.85rem;">Kindly include your preferred moniker, your domain of expertise, your beautiful neurodivergences (if any), what you wish to bring to the table, and what you hope to gain.</p>
+                <p style="font-size: 0.75rem; margin-top: 1.5rem; text-transform: uppercase; letter-spacing: 0.1em; color: #888;">Please allow 24 hours for a thoughtful callback.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="bg-layer" style="background-image: none; background-color: #000000;"></div>
+            <div class="content">
+                <p style="font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 0; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 600;">Yours warmly,</p>
+                <h2 style="margin-top: 0.5rem; margin-bottom: 0.2rem; font-size: 2.5rem; color: var(--text-color); font-weight: 700; letter-spacing: 0.05em;">RKJ</h2>
+                <p style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: #777; font-weight: 500;">Founding Principal, Pitch Black Industries</p>
+
+                <div style="width: 40px; height: 1px; background-color: var(--accent-gold); margin: 4rem auto 3rem auto;"></div>
+
+                <h3 style="font-size: 0.65rem; color: #555;">Regulatory & Legal Notice</h3>
+                <div class="disclaimer">
+                    <p>Pitch Black Industries operates within strict ethical and Australian regulatory frameworks (ASIC). The information contained herein is for conceptual, educational, and general informational purposes only. It does not constitute personal financial product advice, legal counsel, or medical diagnosis.</p>
+                    <p style="margin-top: 10px;">References to expedited wealth, hedged risks, hurdle rates, mitigating mortality, or geographic arbitrage represent structural aspirations and mathematical targets, not guaranteed outcomes. All investments, particularly in specialized unit trusts, unlisted assets, and property, carry inherent risks including the potential loss of principal. Investment vehicles mentioned (such as Black Star Properties and Black Garter Holdings) are strictly intended for sophisticated, wholesale, or professional investors under the Corporations Act 2001 (Cth). Past performance or historical quantitative models are not reliable indicators of future results. Please consult independent, licensed professionals before making any capital allocation or medical decisions.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <section class="pbi-foundation">
+        <div class="pbi-foundation__inner">
+            <div class="pbi-foundation__eyebrow">PITCH BLACK INDUSTRIES</div>
+            <h2 class="pbi-foundation__title">FOUNDATION RESEARCH</h2>
+            <p class="pbi-foundation__lede">The whitepapers, manifestos, and PhD-equivalent papers behind every PBI arm. Now hosted on the canonical corporate domain.</p>
+            <ul class="pbi-foundation__list">
+                <li><a href="https://whitepaper.black.industries/" target="_blank" rel="noopener"><span class="pbi-foundation__num">01</span><span class="pbi-foundation__name">Asymmetric Alpha</span><span class="pbi-foundation__meta">Whitepaper · 50 methods · distressed-asset playbook</span></a></li>
+                <li><a href="https://whitepaper.black.industries/" target="_blank" rel="noopener"><span class="pbi-foundation__num">02</span><span class="pbi-foundation__name">Poverty Reduction Arm</span><span class="pbi-foundation__meta">Whitepaper II · 100 methods</span></a></li>
+                <li><a href="https://redpaper.black.industries/" target="_blank" rel="noopener"><span class="pbi-foundation__num">03</span><span class="pbi-foundation__name">Neurodivergent Manifesto</span><span class="pbi-foundation__meta">v1 · 10 sections</span></a></li>
+                <li><a href="https://redpaper.black.industries/" target="_blank" rel="noopener"><span class="pbi-foundation__num">04</span><span class="pbi-foundation__name">Opus-5 Deep Research</span><span class="pbi-foundation__meta">Manifesto II · 12 sections</span></a></li>
+                <li><a href="https://blackpaper.black.industries/.pdf" target="_blank" rel="noopener"><span class="pbi-foundation__num">05</span><span class="pbi-foundation__name">Blackpaper</span><span class="pbi-foundation__meta">PDF · PhD-equivalent PBI paper</span></a></li>
+                <li><a href="https://blackpaper.black.industries/" target="_blank" rel="noopener"><span class="pbi-foundation__num">06</span><span class="pbi-foundation__name">Suicide Reduction Arm</span><span class="pbi-foundation__meta">Blackpaper II · 100 methods</span></a></li>
+            </ul>
+            <div class="pbi-foundation__foot">All papers canonical at <a href="https://black.industries/" target="_blank" rel="noopener">black.industries</a></div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    } else {
+                        // Allow subtle re-fade if user scrolls up and down
+                        entry.target.classList.remove('visible');
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            // Only observe .content blocks
+            document.querySelectorAll('.content').forEach(el => observer.observe(el));
+        });
+    </script>
+
+    <script>
+    /* =====================================================================
+       NINE ECOSYSTEMS - REAL 3D SPHERES + 16-AXIS TESSERACT FRAME
+       Vanilla HTML + CSS + SVG + JS only.  No Three.js, no WebGL.
+
+       Two cooperating sub-systems:
+
+       1) TESSERACT FRAME
+          Each of the 4 axes (X=Medical, Y=Finance, Z=Intelligence, W=Lifestyle)
+          has TWO poles (+ / -), so 2 x 2 x 2 x 2 = 16 vertices (= the 16
+          octants of the 4D hypercube, also = the 16 corners of a tesseract).
+          Adjacent vertices share an edge (4 neighbours per vertex -> 32 edges).
+
+          We project every 4D vertex into 2D screen space by rotating around
+          two 4D planes (XW and YW), then dropping W.  Each frame we recompute
+          every edge's start/end + length + angle from those projected vertices
+          and write the result directly to .tess-edge { transform }.
+
+       2) REAL 3D SPHERES (no Three.js)
+          Each ecosystem node = an SVG with a radialGradient.  We DO NOT spin
+          the SVG itself - it stays locked to screen space.  Instead, we
+          recompute the gradient's centre (cx, cy) every frame so the
+          highlight stays in the same screen position relative to the camera.
+          The result reads as a real, occluding sphere that responds to drag.
+
+       Performance: we avoid reading the DOM with querySelectorAll each frame.
+       Each tesseract edge + vertex + ball gets a single style ref captured at
+       creation time and reused on every tick.
+       ===================================================================== */
+    (function() {
+        'use strict';
+
+        // --- 4 axis definitions ----------------------------------------
+        // Each axis has 2 poles -> +/- on one dimension.  Four dimensions
+        // -> 2^4 = 16 vertex signatures.  We use them to label the tesseract
+        // vertices AND to compute edges: two vertices are adjacent (share an
+        // edge) when their sign vectors differ in EXACTLY one coordinate.
+        var AXES = [
+            { name: 'MEDICAL',      short: 'X', color: 'rgba(145,124,68,0.85)' },
+            { name: 'FINANCE',      short: 'Y', color: 'rgba(145,124,68,0.85)' },
+            { name: 'INTELLIGENCE', short: 'Z', color: 'rgba(145,124,68,0.85)' },
+            { name: 'LIFESTYLE',    short: 'W', color: 'rgba(145,124,68,0.85)' }
+        ];
+
+        var NODES = [
+            { id: 1, name: 'Black Box',       desc: 'business consulting & complex problem solving', url: 'https://box.black.industries/',       x: -0.3, y:  0.7, z:  0.8, w: 0.40 },
+            { id: 2, name: 'Black Star Properties',     desc: 'quantitative high-yield property unit trust',    url: 'https://star.black.industries/',      x:  0.6, y:  0.9, z:  0.2, w: 0.30 },
+            { id: 3, name: 'Black Garter Holdings',     desc: 'specialized restricted asset unit trust',        url: 'https://garter.black.industries/',    x:  0.3, y:  0.9, z:  0.1, w: 0.90 },
+            { id: 4, name: 'Black Fireflies Network',   desc: 'specialized business management & operations',   url: 'https://fireflies.black.industries/', x: -0.2, y:  0.5, z:  0.4, w: 0.80 },
+            { id: 5, name: 'Black Rose',         desc: 'adult business recruitment & network',           url: 'https://rose.black.industries/',      x: -0.4, y:  0.3, z:  0.1, w: 0.95 },
+            { id: 6, name: 'Black Light Luminescence',  desc: 'direct wholesale luxury diamonds & onyx',        url: 'https://light.black.industries/',     x:  0.1, y:  0.8, z:  0.0, w: 0.50 },
+            { id: 7, name: 'Black Scholes Quantum',     desc: 'quantitative finance, AI & math research',       url: 'https://scholes.black.industries/',   x: -0.1, y:  0.7, z:  0.95,w: 0.20 },
+            { id: 8, name: 'Black Sheep Divergents',    desc: 'cognitive outlier & suicide reduction research', url: 'https://sheep.black.industries/',     x:  0.9, y:  0.2, z:  0.7, w: 0.40 },
+            { id: 9, name: 'Black Caiman Conservatory', desc: 'crocodile & python conservatory',                url: 'https://cute.black.industries/',    x:  0.7, y:  0.2, z:  0.0, w: 0.60 }
+        ];
+
+        // The 4D node coordinates must ALSO live on the +/- cube corners, so
+        // we normalise them to [-1, +1] by clamping.  This guarantees every
+        // ecosystem is visually enclosed inside the tesseract frame.
+        NODES.forEach(function(n) {
+            n.sx = n.x >= 0 ?  1 : -1;
+            n.sy = n.y >= 0 ?  1 : -1;
+            n.sz = n.z >= 0 ?  1 : -1;
+            // For W we keep the slider-biased scalar because the slider
+            // modulates the radial position along the lifestyle axis in 4D.
+        });
+
+        // --- sizing constants ------------------------------------------
+        var SCALE       = 175;  // pixels per +/-1 along x/y/z
+        var FRAME       = 150;  // pixels per +/-1 for the tesseract frame
+        var BASE_SIZE   = 44;   // base ball diameter (px)
+
+        // --- 4D -> 2D projection state (rotated every drag tick) --------
+        var rotXW = 0;  // rotation in the XW plane
+        var rotYW = 0;  // rotation in the YW plane (these are camera rotations
+                        // around the W axis in 4D; equivalent to leaning the
+                        // hypercube so the back faces tilt into view)
+        var rot3X = -22;  // conventional 3D pitch
+        var rot3Y = 28;   // conventional 3D yaw
+
+        // --- helpers ---------------------------------------------------
+        function makeSvg(ns, tag, attrs, parent) {
+            var el = document.createElementNS(ns, tag);
+            if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
+            if (parent) parent.appendChild(el);
+            return el;
+        }
+
+        function row(labels) {
+            // renders {x: 0|1, y: 0|1, z: 0|1} where each key is either a
+            // sign char (+/-) or absent, e.g. "++-" or "+0-"
+            return labels.map(function(l){return l||'0';}).join('');
+        }
+
+        function vertLabel(sx, sy, sz, sw) {
+            return (sx>0?'+':'-') + (sy>0?'+':'-') + (sz>0?'+':'-') + (sw>0?'+':'-');
+        }
+
+        function init() {
+            var SVG_NS = 'http://www.w3.org/2000/svg';
+            var wrap     = document.getElementById('ecosystem-3d');
+            var scene    = document.getElementById('eco-scene');
+            var frameEl  = document.getElementById('eco-frame');
+            var nodesEl  = document.getElementById('eco-nodes');
+            var tipsEl   = document.getElementById('eco-tooltips');
+            var slider   = document.getElementById('eco-slider');
+            var valueEl  = document.getElementById('eco-slider-value');
+            if (!scene || !wrap) return;
+
+            // ----- pre-build all 16 tesseract vertices -----------------
+            // We store their 4D coords (sx, sy, sz, sw) plus their DOM ref.
+            var verts = [];
+            for (var xi = 0; xi < 2; xi++) {
+                for (var yi = 0; yi < 2; yi++) {
+                    for (var zi = 0; zi < 2; zi++) {
+                        for (var wi = 0; wi < 2; wi++) {
+                            var sx = xi ? 1 : -1;
+                            var sy = yi ? 1 : -1;
+                            var sz = zi ? 1 : -1;
+                            var sw = wi ? 1 : -1;
+                            var v = document.createElement('div');
+                            v.className = 'tess-vert';
+                            v.style.left = '50%';
+                            v.style.top  = '50%';
+                            v.style.transform = 'translate3d(0px,0px,0px)';
+                            v.dataset.label = vertLabel(sx,sy,sz,sw);
+                            frameEl.appendChild(v);
+                            verts.push({ sx:sx, sy:sy, sz:sz, sw:sw, el:v });
+                        }
+                    }
+                }
+            }
+
+            // ----- pre-build all 32 tesseract edges --------------------
+            // An edge connects two vertices whose sign vectors differ in
+            // exactly one coordinate.  The other option would be to render
+            // edges as divs with transforms, but we ALSO build pairs so we can
+            // sort edges by midpoint Z (back-to-front) per frame for proper
+            // occlusion.
+            var edges = [];
+            for (var i = 0; i < verts.length; i++) {
+                for (var j = i+1; j < verts.length; j++) {
+                    var a = verts[i], b = verts[j];
+                    // count axes where the sign differs
+                    var diff = (a.sx!==b.sx?1:0) + (a.sy!==b.sy?1:0)
+                             + (a.sz!==b.sz?1:0) + (a.sw!==b.sw?1:0);
+                    if (diff === 1) {
+                        var e = document.createElement('div');
+                        e.className = 'tess-edge';
+                        e.style.left = '50%';
+                        e.style.top  = '50%';
+                        e.style.width = '1px';
+                        e.style.height = '1px';
+                        frameEl.appendChild(e);
+                        edges.push({ a:a, b:b, el:e });
+                    }
+                }
+            }
+
+            // ----- pre-build 8 axis pole labels (+/- X/Y/Z/W) ----------
+            // A pole label sits at the midpoint of an axis edge in 4D, just
+            // outside the tesseract.  We compute its 4D pos once per label.
+            var poles = [];
+            AXES.forEach(function(ax, axisIdx) {
+                // + pole:  all signs +1, this axis +1, others -1 (or stay)
+                ['+','-'].forEach(function(pole, k) {
+                    var p = document.createElement('div');
+                    p.className = 'tess-pole-label';
+                    p.textContent = (pole === '+' ? '+' : '-') + ' ' + ax.name;
+                    frameEl.appendChild(p);
+                    var sx = 0, sy = 0, sz = 0, sw = 0;
+                    if (axisIdx === 0) sx = pole === '+' ? 1.6 : -1.6;
+                    if (axisIdx === 1) sy = pole === '+' ? 1.6 : -1.6;
+                    if (axisIdx === 2) sz = pole === '+' ? 1.6 : -1.6;
+                    if (axisIdx === 3) sw = pole === '+' ? 1.6 : -1.6;
+                    poles.push({ el:p, sx:sx, sy:sy, sz:sz, sw:sw });
+                });
+            });
+
+            // ----- pre-build the 9 ecosystem nodes ---------------------
+            // Each node = a div carrying an SVG.  We pre-build:
+            //   - a single <radialGradient> with a unique id per node
+            //   - a single <circle> using that gradient
+            //   - the parent .eco-ball wrapper (sized per frame)
+            // The trick: we recompute the gradient's cx/cy stops every frame
+            // so the highlight stays glued to the camera.
+            var nodeEls = [];
+            NODES.forEach(function(n) {
+                var node = document.createElement('div');
+                node.className = 'eco-node';
+                node.dataset.id = n.id;
+                nodesEl.appendChild(node);
+
+                var ballWrap = document.createElement('div');
+                ballWrap.className = 'eco-ball';
+                node.appendChild(ballWrap);
+
+                // SVG sphere - lives in screen space, never rotates.
+                // The gradient's cx/cy are recomputed every frame.
+                var gradId = 'eco-grad-' + n.id;
+                var svg = makeSvg(SVG_NS, 'svg', {
+                    'viewBox':'0 0 100 100',
+                    'class':'eco-ball-svg',
+                    'xmlns':SVG_NS
+                }, ballWrap);
+
+                // defs > radialGradient (we will mutate its stops each frame)
+                var defs = makeSvg(SVG_NS, 'defs', null, svg);
+                var grad = makeSvg(SVG_NS, 'radialGradient', {
+                    id: gradId,
+                    cx: '30%',
+                    cy: '28%',
+                    r:  '78%',
+                    fx: '30%',
+                    fy: '28%',
+                    gradientUnits: 'objectBoundingBox'
+                }, defs);
+
+                // Build stop array ONCE; we mutate colours/opacities per frame
+                // by recomputing offsets.  Adding/removing stops is expensive.
+                var stops = [];
+                for (var s = 0; s < 9; s++) {
+                    var stop = makeSvg(SVG_NS, 'stop', {
+                        offset: '0%'
+                    }, grad);
+                    stops.push(stop);
+                }
+
+                var circle = makeSvg(SVG_NS, 'circle', {
+                    cx: 50, cy: 50, r: 50,
+                    fill: 'url(#' + gradId + ')'
+                }, svg);
+
+                // small SVG-only rim-shadow ring to fake ambient occlusion
+                // (recomputed per frame as a circle with a stroke that adapts
+                // to depth).  We leave it static for now and tune via filter.
+
+                // index label
+                var idx = document.createElement('div');
+                idx.className = 'eco-node-index';
+                idx.textContent = '0' + n.id;
+                node.appendChild(idx);
+
+                // tooltip (lives in 3D)
+                var tip = document.createElement('div');
+                tip.className = 'eco-tooltip';
+                var inner = document.createElement('div');
+                inner.className = 'eco-tooltip-inner';
+                var slug = n.url.split('/').pop();
+                inner.innerHTML =
+                    '<div class="eco-tooltip-name">0' + n.id + ' ' + n.name + '</div>'
+                  + '<div class="eco-tooltip-desc">' + n.desc + '</div>'
+                  + '<div class="eco-tooltip-link">black.industries/' + slug + ' &#8599;</div>';
+                tip.appendChild(inner);
+                tipsEl.appendChild(tip);
+
+                node.addEventListener('mouseenter', function() {
+                    tip.classList.add('visible');
+                    ballWrap.style.filter = 'brightness(1.25) saturate(1.4)';
+                });
+                node.addEventListener('mouseleave', function() {
+                    tip.classList.remove('visible');
+                    ballWrap.style.filter = 'brightness(1.0) saturate(1.0)';
+                });
+                node.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    window.open(n.url, '_blank', 'noopener');
+                });
+
+                nodeEls.push({
+                    data: n,
+                    nodeEl: node,
+                    ballWrap: ballWrap,
+                    svg: svg,
+                    grad: grad,
+                    stops: stops,
+                    idx: idx,
+                    tip: tip
+                });
+            });
+
+            // ----- the 4D -> 3D -> 2D projector -----------------------
+            // Steps per vertex:
+            //   1) Take 4D coords (sx, sy, sz, sw in [-1, +1]).
+            //   2) Rotate in the XW plane:  x' = x*cos - w*sin
+            //                                w' = x*sin + w*cos
+            //      Rotate in the YW plane:  y' = y*cos - w*sin
+            //                                w''= y*sin + w*cos
+            //   3) Project to 2D:  X2 =  x'    (treated as 3D X)
+            //                      Y2 = -y'    (flip so +y is up on screen)
+            //                      Z  =  w''
+            //   4) Standard 3D rotations (yaw yaw3 + pitch pit3) give
+            //      final screen X/Y after applying a simple divisor
+            //      for pseudo-perspective.
+
+            var CX = 0, CY = 0;       // scene-relative centre
+            var CAM_DIST = 800;       // pseudo focal length
+
+            function project4D(sx, sy, sz, sw, scale) {
+                var cw = Math.cos(rotXW), sw2 = Math.sin(rotXW);
+                var cx2 = Math.cos(rotYW), sx2 = Math.sin(rotYW);
+                var x  = sx*scale;
+                var y  = sy*scale;
+                var z  = sz*scale;
+                var w  = sw*scale;
+
+                // XW rotation
+                var x1 =  x * cw - w * sw2;
+                var w1 =  x * sw2 + w * cw;
+                // YW rotation
+                var y1 =  y * cx2 - w1 * sx2;
+                var w2 =  y * sx2 + w1 * cx2;
+
+                // 3D rotations around X (pitch) and Y (yaw)
+                var cy3 = Math.cos(rot3Y * Math.PI/180);
+                var sy3 = Math.sin(rot3Y * Math.PI/180);
+                var cx3 = Math.cos(rot3X * Math.PI/180);
+                var sx3 = Math.sin(rot3X * Math.PI/180);
+
+                // apply yaw
+                var X3 =  x1 * cy3 + z * sy3;
+                var Z3 = -x1 * sy3 + z * cy3;
+                // apply pitch
+                var Y3 =  y1 * cx3 - Z3 * sx3;
+                Z3      =  y1 * sx3 + Z3 * cx3;
+
+                // pseudo perspective
+                var persp = CAM_DIST / (CAM_DIST - Z3);
+                var sx2D = X3 * persp;
+                var sy2D = -Y3 * persp;
+
+                return { x: sx2D, y: sy2D, z: Z3 };
+            }
+
+            // ----- the per-frame render ------------------------------
+            function render() {
+                // Project all 16 vertices ONCE per frame (reuse for edges).
+                var proj = verts.map(function(v) {
+                    return project4D(v.sx, v.sy, v.sz, v.sw, FRAME);
+                });
+
+                // We also hold per-vertex screen positions so we can layer
+                // edges + vertices + nodes in z order.
+                verts.forEach(function(v, idx) {
+                    var p = proj[idx];
+                    var depthScale = CAM_DIST / (CAM_DIST - p.z);
+                    var sz = Math.max(7, Math.min(22, 14 * depthScale));
+                    var op = Math.max(0.45, Math.min(1.0, (p.z + CAM_DIST*0.7)/CAM_DIST));
+                    v.el.style.transform =
+                        'translate3d(' + (p.x - sz/2) + 'px,' + (p.y - sz/2) + 'px,0)'
+                        + ' scale(' + (sz/12).toFixed(3) + ')';
+                    v.el.style.opacity = op.toFixed(2);
+                    v.el.style.zIndex = Math.round(500 + p.z);
+                    v.el.style.filter = (p.z > 0)
+                        ? 'brightness(1.35) saturate(1.2)'
+                        : 'brightness(0.6) saturate(0.7)';
+                });
+
+                // Edges: draw a thin gold line from a -> b.  To stay cheap we
+                // position the edge at A and rotate it by the angle from
+                // A -> B, with width = |AB|.
+                edges.forEach(function(e) {
+                    var ia = verts.indexOf(e.a);
+                    var ib = verts.indexOf(e.b);
+                    var pa = proj[ia], pb = proj[ib];
+                    var dx = pb.x - pa.x;
+                    var dy = pb.y - pa.y;
+                    var len = Math.sqrt(dx*dx + dy*dy);
+                    if (len < 0.001) {
+                        e.el.style.opacity = '0';
+                        return;
+                    }
+                    var ang = Math.atan2(dy, dx) * 180 / Math.PI;
+                    var midZ = (pa.z + pb.z) / 2;
+                    var op = (midZ > 0)
+                        ? Math.min(1.0, 0.45 + (midZ/CAM_DIST)*2)
+                        : Math.max(0.20, 0.55 + (midZ/CAM_DIST)*1.5);
+                    var cls = 'tess-edge';
+                    if (midZ > 100) cls += ' front';
+                    else if (midZ < -200) cls += ' back';
+                    else cls += ' faint';
+                    e.el.className = cls;
+                    e.el.style.transform =
+                        'translate3d(' + pa.x + 'px,' + pa.y + 'px,0)'
+                      + ' rotate(' + ang.toFixed(2) + 'deg)';
+                    e.el.style.width = len.toFixed(1) + 'px';
+                    e.el.style.opacity = op.toFixed(2);
+                    e.el.style.zIndex = Math.round(400 + midZ);
+                });
+
+                // Axis poles
+                poles.forEach(function(pole) {
+                    var p = project4D(pole.sx, pole.sy, pole.sz, pole.sw, FRAME);
+                    var op = Math.max(0.25, Math.min(0.85, (p.z + CAM_DIST*0.6)/CAM_DIST));
+                    pole.el.style.transform =
+                        'translate3d(' + (p.x + 6).toFixed(1) + 'px,'
+                        + (p.y - 6).toFixed(1) + 'px,0)';
+                    pole.el.style.opacity = op.toFixed(2);
+                    pole.el.style.zIndex = Math.round(500 + p.z);
+                });
+
+                // ----- ecosystem nodes ---------------------------------
+                // For each node we do TWO things each frame:
+                //   (a) Move its position with translate3d + standard
+                //       3D rotation matrix (yaw + pitch from rot3X/rot3Y)
+                //       so the underlying ball sits in the right 3D spot.
+                //   (b) Pick a highlight direction in screen space
+                //       (top-left = sun) and ANCHOR the gradient cx/cy
+                //       there.  The ball is NOT in screen-rotated coords;
+                //       it's a screen-space circle whose gradient stops
+                //       pretend to be lit from the top-left.  This is the
+                //       core trick that makes the ball read as a 3D sphere
+                //       even when the underlying scene spins fast.
+
+                var sliderV = parseFloat(slider.value);
+                nodeEls.forEach(function(item) {
+                    var n   = item.data;
+                    var wBoost = 0.55 + (n.w * sliderV) * 0.85;
+                    var size  = Math.round(BASE_SIZE * wBoost);
+                    var px = n.x * SCALE;
+                    var py = -n.y * SCALE;
+                    var pz = n.z * SCALE;
+                    var pw = (n.w - 0.5) * SCALE * 0.7;
+
+                    var p = project4D(px / SCALE, py / SCALE, pz / SCALE, pw / SCALE, SCALE);
+                    item.nodeEl.style.transform =
+                        'translate3d(' + p.x.toFixed(2) + 'px,' + p.y.toFixed(2) + 'px,0)';
+                    item.nodeEl.style.zIndex = Math.round(800 + p.z);
+
+                    item.ballWrap.style.width  = size + 'px';
+                    item.ballWrap.style.height = size + 'px';
+                    item.ballWrap.style.marginLeft = (-size / 2) + 'px';
+                    item.ballWrap.style.marginTop  = (-size / 2) + 'px';
+                    item.ballWrap.style.opacity = (0.50 + n.w * 0.50).toFixed(2);
+
+                    // ----- REAL 3D sphere shading ------------------
+                    // We rewrite the gradient's stop offsets every frame so
+                    // the highlight always sits in the top-left of the ball
+                    // regardless of camera angle.  The gradient has 9 stops.
+                    //
+                    // Stop 0: pure specular highlight (#fff peak)
+                    // Stop 1: hot core (#ece8e1 cream)
+                    // Stop 2: bright mid
+                    // Stop 3: base colour (gold or purple)
+                    // Stop 4: mid shadow
+                    // Stop 5: dark side
+                    // Stop 6: deep shadow
+                    // Stop 7: terminator
+                    // Stop 8: ambient floor (near black)
+                    //
+                    // The colour mix between gold and purple is chosen based
+                    // on the slider + the node's W (lifestyle weight), so a
+                    // node near the centre of the spectrum looks lit, while
+                    // one at the extremes looks dim.
+                    var goldWeight = 1.0 - Math.min(1.0, sliderV * (n.w || 0.4));
+                    var purpleWeight = 1.0 - goldWeight;
+
+                    // cx/cy of the gradient - the "sun" direction in
+                    // objectBoundingBox (0..1).
+                    var sunCx = (0.30 + Math.sin(rot3Y * Math.PI/180) * 0.06).toFixed(3);
+                    var sunCy = (0.28 + Math.cos(rot3X * Math.PI/180) * 0.04).toFixed(3);
+                    item.grad.setAttribute('cx', sunCx);
+                    item.grad.setAttribute('cy', sunCy);
+                    item.grad.setAttribute('fx', sunCx);
+                    item.grad.setAttribute('fy', sunCy);
+                    item.grad.setAttribute('r',  '0.78');
+
+                    // 9 stops - we mutate offset + stop-color per frame
+                    var baseR = Math.round(145 * goldWeight + 123 * purpleWeight);
+                    var baseG = Math.round(124 * goldWeight + 80  * purpleWeight);
+                    var baseB = Math.round(68  * goldWeight + 184 * purpleWeight);
+                    var deepR = Math.round(60  * goldWeight + 50  * purpleWeight);
+                    var deepG = Math.round(40  * goldWeight + 29  * purpleWeight);
+                    var deepB = Math.round(18  * goldWeight + 79  * purpleWeight);
+
+                    // ambient occupancy depends on slider x w (more lit when
+                    // the lifestyle axis is active)
+                    var lit = 0.55 + sliderV * 0.3 * (0.5 + n.w * 0.5);
+
+                    var cfg = [
+                        { o:'0%',   c:'rgba(255,255,245,' + (0.95*lit).toFixed(2) + ')' },
+                        { o:'6%',   c:'rgba(240,230,210,' + (0.85*lit).toFixed(2) + ')' },
+                        { o:'18%',  c:'rgba('+(Math.round(baseR*1.05))      + ',' + (Math.round(baseG*1.10)) + ',' + (Math.round(baseB*1.15))  + ',' + (0.95*lit).toFixed(2) + ')' },
+                        { o:'38%',  c:'rgba('+baseR                             + ',' + baseG                       + ',' + baseB                       + ',' + (0.92*lit).toFixed(2) + ')' },
+                        { o:'58%',  c:'rgba('+(Math.round(baseR*0.78))           + ',' + (Math.round(baseG*0.72))    + ',' + (Math.round(baseB*0.85))  + ',' + (0.95*lit).toFixed(2) + ')' },
+                        { o:'74%',  c:'rgba('+(Math.round(deepR*0.95))           + ',' + (Math.round(deepG*0.85))    + ',' + (Math.round(deepB*1.10))  + ',' + (0.95*lit).toFixed(2) + ')' },
+                        { o:'86%',  c:'rgba('+deepR                              + ',' + deepG                       + ',' + deepB                       + ',' + (0.95*lit).toFixed(2) + ')' },
+                        { o:'94%',  c:'rgba(8,5,15,' + (0.95*lit).toFixed(2) + ')' },
+                        { o:'100%', c:'rgba(0,0,4,' + (0.95*lit).toFixed(2) + ')' }
+                    ];
+                    for (var s = 0; s < cfg.length; s++) {
+                        item.stops[s].setAttribute('offset', cfg[s].o);
+                        item.stops[s].setAttribute('stop-color', cfg[s].c);
+                    }
+
+                    // Index label sits ABOVE the ball, screened in screen
+                    // space at the projected node position.
+                    item.idx.style.width  = size + 'px';
+                    item.idx.style.height = size + 'px';
+                    item.idx.style.marginLeft = (-size / 2) + 'px';
+                    item.idx.style.marginTop  = (-size / 2) + 'px';
+
+                    // Tooltip mirrors node position
+                    item.tip.style.transform =
+                        'translate3d(' + p.x.toFixed(2) + 'px,' + p.y.toFixed(2) + 'px,' + p.z.toFixed(2) + 'px)';
+                    item.tip.style.zIndex = Math.round(900 + p.z);
+                });
+            }
+
+            // ----- drag handling --------------------------------------
+            var isDragging = false;
+            var lastX = 0, lastY = 0;
+
+            function onDown(x, y) {
+                isDragging = true; lastX = x; lastY = y;
+                wrap.classList.add('dragging');
+            }
+            function onMove(x, y) {
+                if (!isDragging) return;
+                var dx = x - lastX;
+                var dy = y - lastY;
+                lastX = x; lastY = y;
+                // 4D rotation in the XW and YW planes (the dragging axis
+                // affects which 4D plane we tilt).
+                rotXW += dx * 0.012;
+                rotYW += dy * 0.012;
+                // also slide the 3D pitch/yaw a touch so the whole scene
+                // bows toward the user, hinting at depth.
+                rot3Y += dx * 0.25;
+                rot3X -= dy * 0.25;
+                rot3X = Math.max(-75, Math.min(75, rot3X));
+                render();
+            }
+            function onUp() {
+                isDragging = false;
+                wrap.classList.remove('dragging');
+            }
+            wrap.addEventListener('mousedown', function(e) {
+                onDown(e.clientX, e.clientY);
+            });
+            window.addEventListener('mousemove', function(e) {
+                onMove(e.clientX, e.clientY);
+            });
+            window.addEventListener('mouseup', onUp);
+            wrap.addEventListener('touchstart', function(e) {
+                if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            window.addEventListener('touchmove', function(e) {
+                if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            window.addEventListener('touchend',    onUp);
+            window.addEventListener('touchcancel', onUp);
+
+            // ----- slider wiring --------------------------------------
+            function onSlider() {
+                var v = parseFloat(slider.value);
+                valueEl.textContent = v.toFixed(2);
+                render();
+            }
+            slider.addEventListener('input', onSlider);
+            slider.addEventListener('change', onSlider);
+
+            // ----- initial frame + ambient auto-spin -----------------
+            render();
+            var ambientRAF = null;
+            var lastTS = 0;
+            function ambientSpin(ts) {
+                if (!isDragging) {
+                    var dt = lastTS ? (ts - lastTS) : 16;
+                    if (dt < 200) {
+                        rotXW += dt * 0.00010;
+                    }
+                    lastTS = ts;
+                    render();
+                }
+                ambientRAF = requestAnimationFrame(ambientSpin);
+            }
+            ambientRAF = requestAnimationFrame(ambientSpin);
+
+            // pause ambient spin when offscreen to be a good citizen
+            if (wrap && 'IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(en){
+                        if (!en.isIntersecting && ambientRAF) {
+                            cancelAnimationFrame(ambientRAF);
+                            ambientRAF = null;
+                        } else if (en.isIntersecting && !ambientRAF) {
+                            lastTS = 0;
+                            ambientRAF = requestAnimationFrame(ambientSpin);
+                        }
+                    });
+                }, { threshold: 0.05 });
+                io.observe(wrap);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+    </script>
+ 
+
+
+
+<style>elevenlabs-convai{--el-base:#0b0a06;--el-base-hover:#131009;--el-base-active:#181208;--el-base-border:rgba(123,80,184,.40);--el-base-subtle:rgba(123,80,184,.14);--el-base-primary:#ece8e1;--el-accent:#45286c;--el-accent-hover:#58368a;--el-accent-active:#321d4f;--el-accent-border:rgba(123,80,184,.40);--el-accent-subtle:rgba(123,80,184,.14);--el-accent-primary:#ece6f5;}
+/* pbi-nvidia-inception: official NVIDIA Inception badge, single-color green */
+.pbi-nvidia-inception{
+  display:flex;
+  align-items:center;
+  margin-top:clamp(28px,4vw,52px);
+  color:#76B900;
+  text-transform:uppercase;
+}
+.pbi-nvidia-inception__link{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  min-height:42px;
+  padding:9px 13px;
+  border:1px solid rgba(118,185,0,.68);
+  color:#76B900;
+  text-decoration:none;
+  transition:background-color 180ms ease,border-color 180ms ease;
+}
+.pbi-nvidia-inception__link:hover,.pbi-nvidia-inception__link:focus-visible{
+  background-color:rgba(118,185,0,.08);
+  border-color:#76B900;
+}
+.pbi-nvidia-inception__link:focus-visible{outline:1px solid #76B900;outline-offset:4px;}
+.pbi-nvidia-inception__powered{
+  font:500 8px/1.2 Arial,"Helvetica Neue",sans-serif;
+  letter-spacing:.18em;
+  white-space:nowrap;
+}
+.pbi-nvidia-inception__brand{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:#76B900;
+}
+.pbi-nvidia-inception__nvidia{
+  display:block;
+  width:105px;
+  height:auto;
+  flex:none;
+}
+.pbi-nvidia-inception__inception{
+  font:600 9px/1 Arial,"Helvetica Neue",sans-serif;
+  letter-spacing:.18em;
+  white-space:nowrap;
+}
+.pbi-nvidia-inception--floating{
+  position:fixed;
+  right:clamp(18px,4vw,64px);
+  bottom:clamp(18px,3vw,42px);
+  z-index:30;
+  margin-top:0;
+}
+@media (max-width:600px){
+  .pbi-nvidia-inception__link{gap:8px;padding:8px 10px;}
+  .pbi-nvidia-inception__powered{font-size:7px;}
+  .pbi-nvidia-inception__nvidia{width:86px;}
+  .pbi-nvidia-inception__inception{font-size:8px;letter-spacing:.13em;}
+}
+
+/* PBI foundation research panel */
+.pbi-foundation{background:#0b0a06;color:#ece8e1;padding:96px 24px 120px;border-top:1px solid rgba(145,124,68,.25);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;position:relative;}
+.pbi-foundation__inner{max-width:980px;margin:0 auto;}
+.pbi-foundation__eyebrow{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:#917c44;margin-bottom:18px;}
+.pbi-foundation__title{font-size:clamp(28px,4.6vw,56px);letter-spacing:.18em;text-transform:uppercase;font-weight:300;color:#ece8e1;margin:0 0 24px 0;}
+.pbi-foundation__lede{font-size:14px;letter-spacing:.06em;color:#a9a398;max-width:680px;line-height:1.7;margin:0 0 48px 0;font-weight:300;}
+.pbi-foundation__list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid rgba(145,124,68,.3);}
+.pbi-foundation__list li{border-bottom:1px solid rgba(145,124,68,.3);}
+.pbi-foundation__list a{display:grid;grid-template-columns:48px 1fr;column-gap:18px;align-items:baseline;padding:24px 12px;color:#ece8e1;text-decoration:none;transition:color .25s ease,padding-left .25s ease;}
+.pbi-foundation__list a:hover{color:#917c44;padding-left:18px;}
+.pbi-foundation__num{font-size:11px;letter-spacing:.32em;color:#917c44;}
+.pbi-foundation__name{display:block;font-size:18px;letter-spacing:.04em;font-weight:400;text-transform:uppercase;margin-top:6px;grid-column:2;}
+.pbi-foundation__meta{display:block;font-size:11px;letter-spacing:.18em;color:#7a756d;text-transform:uppercase;margin-top:8px;grid-column:2;font-weight:300;}
+.pbi-foundation__foot{margin-top:48px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#7a756d;}
+.pbi-foundation__foot a{color:#917c44;text-decoration:none;border-bottom:1px solid rgba(145,124,68,.4);padding-bottom:2px;}
+.pbi-foundation__foot a:hover{color:#ece8e1;border-color:#ece8e1;}
+@media (max-width:720px){.pbi-foundation__list{grid-template-columns:1fr;}.pbi-foundation{padding:72px 20px 96px;}}
+</style>
+<elevenlabs-convai agent-id="agent_7601kv76b5cgfq9thvb5mxsdqsw0" avatar-orb-color-1="#4a2e74" avatar-orb-color-2="#150c25"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<script>/* PBI de-white */(function(){var CSS='[class*="transition-[border-radius]"]{background-color:#0b0a06!important;}[class*="bg-white"],.bg-white{background-color:#0b0a06!important;color:#ece8e1!important;}';function ensure(sr){if(!sr.getElementById("pbi-css")){var s=document.createElement("style");s.id="pbi-css";s.textContent=CSS;sr.appendChild(s);}}function attach(){var el=document.querySelector("elevenlabs-convai");if(!el||!el.shadowRoot)return false;var sr=el.shadowRoot;ensure(sr);new MutationObserver(function(){ensure(sr);}).observe(sr,{childList:true,subtree:true});return true;}if(!attach()){var n=0,iv=setInterval(function(){if(attach()||++n>400)clearInterval(iv);},250);}})();</script>
+
+  <div class="pbi-nvidia-inception--floating" data-pbi-nvidia-inception>
+    <a class="pbi-nvidia-inception__link" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="Powered by NVIDIA Inception">
+      <span class="pbi-nvidia-inception__powered">POWERED BY</span>
+      <span class="pbi-nvidia-inception__brand"><span class="pbi-nvidia-inception__nvidia-wrap" style="display:inline-flex;align-items:center;gap:7px"><svg class="pbi-nvidia-inception__nvidia" viewBox="0 0 974.7 179.7" role="presentation" aria-hidden="true" focusable="false" fill="#76B900">
+<!-- Generator: Adobe Illustrator 19.2.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="NVIDIA_Logo_V" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+	 y="0px" viewBox="0 0 974.7 179.7" style="enable-background:new 0 0 974.7 179.7;" xml:space="preserve">
+
+<title>NVIDIA-Logo</title>
+<path id="Reg" d="M962.1,144.1v-2.7h1.7c0.9,0,2.2,0.1,2.2,1.2s-0.7,1.5-1.8,1.5H962.1 M962.1,146h1.2l2.7,4.7h2.9l-3-4.9
+	c1.5,0.1,2.7-1,2.8-2.5c0-0.1,0-0.3,0-0.4c0-2.6-1.8-3.4-4.8-3.4h-4.3v11.2h2.5L962.1,146 M974.7,145.1c0-6.6-5.1-10.4-10.8-10.4
+	s-10.8,3.8-10.8,10.4s5.1,10.4,10.8,10.4S974.7,151.7,974.7,145.1 M971.5,145.1c0.2,4.2-3.1,7.8-7.3,8c-0.1,0-0.2,0-0.3,0l0,0
+	c-4.4,0.2-8.1-3.3-8.3-7.7c-0.2-4.4,3.3-8.1,7.7-8.3c4.4-0.2,8.1,3.3,8.3,7.7C971.5,144.9,971.5,145,971.5,145.1z"/>
+<path id="NVIDIA" d="M578.2,34v118h33.3V34H578.2z M316.2,33.8v118.1h33.6V60.2l26.2,0.1c8.6,0,14.6,2.1,18.7,6.5
+	c5.3,5.6,7.4,14.7,7.4,31.2v53.9h32.6V86.7c0-46.6-29.7-52.9-58.7-52.9H316.2z M631.9,34v118h54c28.8,0,38.2-4.8,48.3-15.5
+	c7.2-7.5,11.8-24.1,11.8-42.2c0-16.6-3.9-31.4-10.8-40.6C723,37.2,705.2,34,678.6,34L631.9,34z M664.9,59.6h14.3
+	c20.8,0,34.2,9.3,34.2,33.5s-13.4,33.6-34.2,33.6h-14.3L664.9,59.6z M530.2,34l-27.8,93.5L475.8,34h-36l38,118h48l38.4-118H530.2z
+	 M761.6,152h33.3V34h-33.3L761.6,152z M855,34l-46.5,117.9h32.8l7.4-20.9h55l7,20.8h35.7L899.5,34H855z M876.6,55.5l20.2,55.2h-41
+	L876.6,55.5z"/>
+<path id="Eye_Mark" class="st0" d="M101.3,53.6V37.4c1.6-0.1,3.2-0.2,4.8-0.2c44.4-1.4,73.5,38.2,73.5,38.2S148.2,119,114.5,119
+	c-4.5,0-8.9-0.7-13.1-2.1V67.7c17.3,2.1,20.8,9.7,31.1,27l23.1-19.4c0,0-16.9-22.1-45.3-22.1C107.3,53.1,104.3,53.3,101.3,53.6
+	 M101.3,0v24.2c1.6-0.1,3.2-0.2,4.8-0.3c61.7-2.1,102,50.6,102,50.6s-46.2,56.2-94.3,56.2c-4.2,0-8.3-0.4-12.4-1.1v15
+	c3.4,0.4,6.9,0.7,10.3,0.7c44.8,0,77.2-22.9,108.6-49.9c5.2,4.2,26.5,14.3,30.9,18.7c-29.8,25-99.3,45.1-138.7,45.1
+	c-3.8,0-7.4-0.2-11-0.6v21.1h170.2V0L101.3,0z M101.3,116.9v12.8c-41.4-7.4-52.9-50.5-52.9-50.5s19.9-22,52.9-25.6v14h-0.1
+	c-17.3-2.1-30.9,14.1-30.9,14.1S78,109,101.3,116.9 M27.8,77.4c0,0,24.5-36.2,73.6-40V24.2C47,28.6,0,74.6,0,74.6s26.6,77,101.3,84
+	v-14C46.5,137.8,27.8,77.4,27.8,77.4z"/>
+</svg><span class="pbi-nvidia-inception__inception">INCEPTION</span></span></span>
+    </a>
+  </div>
+
+
+<style id="pbi-abn-css">
+.pbi-abn{background:#040406;color:#FBF9F1;padding:72px 40px 56px;text-align:left;
+ font-family:"Neue Haas Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
+.pbi-abn__in{max-width:1240px;margin:0 auto;display:grid;gap:10px}
+.pbi-abn__e{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.pbi-abn__a{font-size:11px;letter-spacing:.24em;color:rgba(251,249,241,.62)}
+.pbi-abn__p{font-size:11px;letter-spacing:.24em;color:rgba(251,249,241,.42)}
+.pbi-abn__r{height:1px;background:rgba(251,249,241,.16);width:82%;margin:26px 0 18px}
+.pbi-abn__c{font-size:10px;letter-spacing:.26em;text-transform:uppercase;
+ color:rgba(251,249,241,.34);margin:0}
+@media(max-width:700px){.pbi-abn{padding:52px 24px 40px}}
+</style>
+<footer class="pbi-abn"><div class="pbi-abn__in">
+  <span class="pbi-abn__e">Cognitive Intelligence Services Pty Ltd</span>
+  <span class="pbi-abn__a">ABN 42 689 181 208</span>
+  <span class="pbi-abn__p">Sydney NSW 2000, Australia</span>
+  <div class="pbi-abn__r" aria-hidden="true"></div>
+  <p class="pbi-abn__c">&copy; 2026 Cognitive Intelligence Services Pty Ltd. Trading as Pitch Black Industries.</p>
+</div></footer>
+
+
+
+
+<div style="margin-top:9vh;padding:26px 5vw 34px;border-top:1px solid rgba(251,249,241,.12);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;text-align:center"><p style="margin:0;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(251,249,241,.42);line-height:2.2">IN ASSOCIATION WITH RABATA.IO &middot; AUTH0.COM &middot; CLOUDFLARE.COM &middot; NVIDIA INCEPTION &middot; MICROSOFT AZURE &middot; GOOGLE CLOUD &middot; AMAZON AWS<br>MADE ALSO USING PRODUCTS OF ANTHROPIC AND ELEVENLABS</p></div><div style="margin-top:40px;padding:22px 5vw 28px;border-top:1px solid rgba(251,249,241,.12);font-family:Helvetica,Arial,sans-serif;text-align:center"><p style="margin:0 auto;max-width:860px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(251,249,241,.45);line-height:2.1">COGNITIVE INTELLIGENCE SERVICES PTY LTD ABN 42 689 181 208 &#183; TRADING AS PITCH BLACK INDUSTRIES, SHADOW.BLACK SYNTHETICS, GARTER.BLACK RECORDS, AND GARTER.APP<br><a href="https://pitch.black.industries" style="color:inherit">PITCH.BLACK.INDUSTRIES</a> &#183; <a href="https://shadow.black" style="color:inherit">SHADOW.BLACK</a> &#183; <a href="https://garter.app" style="color:inherit">GARTER.APP</a><br><a href="mailto:0@black.industries" style="color:inherit">0@BLACK.INDUSTRIES</a> &#183; <a href="mailto:0@shadow.black" style="color:inherit">0@SHADOW.BLACK</a></p></div></body>
+</html>
