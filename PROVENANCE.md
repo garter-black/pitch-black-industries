@@ -327,3 +327,37 @@ claimed here." The strings `0.964`, `94.8`, `LUNA16`, `CheXpert` and `Springer N
 one legitimate direction is the one AUDIT.md §"What would make it publishable" already names: a clean
 full 45-item rerun with the correct SOUL on every item, a banned-domain filter, matched attempts and a
 prereg hash-frozen before item 1.
+
+
+## The benchmark table does not match its own cited audit (found 24 Oct 2026)
+
+The tear sheet and Monolith Paper present an 8-row benchmark table (HLE, LiveBench, HumanEval,
+GPQA Diamond, Hoeflin Mega, production scale) with totals of **356 questions** and **US$5.80**, and
+ratios of **251.6x-377.4x** on HLE. The audit package those figures cite is held locally at
+`C:/Hecate-Umbra/proof/v3_audit_2026-07-27/` (duplicate under `vanguard/`), and it records a
+**narrower** result:
+
+| | Published on the pages | `v3_audit_2026-07-27` |
+|---|---|---|
+| Total spend | US$5.80, 356 questions | **$2.28** across 2 arms (+1 pending) |
+| HLE advantage | 251.6x-377.4x | **4.44x** (auto-grader) to **6.67x** (human regrade) |
+| HLE framing | 20.0% / 30.0% | identical scores, but the audit pre-registered a 15% threshold and the **auto-grader scored 13.33%**, a MISS |
+| GPQA Diamond | full row, 29.2x | **excluded by operator instruction** — "COMPLETE BENCHMARK TABLE (excluding GPQA Diamond per operator instruction)" |
+| Hoeflin Mega | full row | not in the audit table |
+| HumanEval 100% | 82.8x cheaper | flagged a *subset* run "same caveats (GLM, compact)" |
+
+The audit's own devil's advocate adds: HLE no-tools is "a footgun benchmark" where Opus 5 is weak by
+design; N=30 gives a CI of +-7-8 pts; ~16% of HLE failures were truncation artifacts at
+max_tokens=4096; and the LiveBench 50-q is a curated sample, not the official feed.
+
+**Action taken:** both pages now carry a `Provenance` footnote stating that the local audit records
+$2.28 and 4.44x-6.67x, excludes GPQA Diamond by operator instruction, and does not reproduce the
+356-question / US$5.80 / GPQA / Hoeflin rows — describing those as the operator's figures pending
+reconciliation. The numbers were **not silently deleted** (they may come from a later audit this
+machine does not hold) and were **not left unqualified**.
+
+**To reconcile properly, one of:** (a) point at the audit that produced 356 / $5.80 / GPQA / Hoeflin;
+(b) replace the table with the `v3_audit_2026-07-27` numbers ($2.28, 4.44x-6.67x, GPQA omitted);
+or (c) run a fresh audit under the audit's own §"What would make it publishable" conditions. Until
+one of those happens the table is marked. Related holds already recorded here: the Theia radiology
+figures (`RADIOLOGY-45-AUDIT-20260929/VOID-DO-NOT-CITE.md`).
