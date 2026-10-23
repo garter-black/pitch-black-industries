@@ -80,6 +80,21 @@
 
   .flag{border-left:2px solid var(--warn);padding:10px 0 10px 16px;margin-top:18px;font-size:12.5px;color:var(--dim)}
 
+  /* On a phone the tables overflow their wrapper by design (they are wide data
+     tables). A horizontally scrollable region with no cue reads as a broken
+     layout, so mark it: a soft right-edge shadow and a one-line hint, both
+     scaled to nothing when the table actually fits. */
+  .tblwrap { position: relative; }
+  .tbl-hint { display: none; padding: 8px 14px 0; font-size: 9.5px;
+    letter-spacing: .26em; text-transform: uppercase; color: var(--dim); }
+  @media (max-width: 640px) {
+    .tblwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tblwrap::after { content: ''; position: sticky; right: 0; top: 0; float: right;
+      width: 26px; height: 100%; pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.55)); }
+    .tbl-hint { display: block; }
+  }
+
   footer{border-top:1px solid var(--rule);padding:44px 0 60px;margin-top:10px}
   footer .wrap{display:grid;gap:9px}
   footer .e{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
@@ -172,7 +187,7 @@
     (L0&ndash;L4: 280,956 turns &middot; 39,055 synapses &middot; 1.1&nbsp;ms entorhinal retrieval),
     the system matches or outperforms frontier models at a fraction of standard inference cost.</p>
 
-    <div class="tblwrap">
+    <div class="tblwrap"><div class="tbl-hint">Scroll table &rarr;</div>
       <table>
         <caption>Benchmark arm &middot; 27 Jul 2026 dollar-per-correct advantage</caption>
         <thead>
@@ -215,7 +230,7 @@
     <p class="sub">Eight-line software and operating portfolio &mdash; Year 1 run-rate
     (pitchpaper Ch. 03 &amp; Ch. 05).</p>
 
-    <div class="tblwrap">
+    <div class="tblwrap"><div class="tbl-hint">Scroll table &rarr;</div>
       <table>
         <caption>8-line software &amp; operating portfolio &middot; Year 1 run-rate</caption>
         <thead>
@@ -270,7 +285,7 @@
     <p class="sub">Sum-of-the-parts by segment. The upper figure in each layer is the gross
     (pre-debt) value; the lower figure is net of the A$3.20&nbsp;M senior mortgage.</p>
 
-    <div class="tblwrap">
+    <div class="tblwrap"><div class="tbl-hint">Scroll table &rarr;</div>
       <table>
         <caption>Consolidated group SOTP &middot; pre-debt and net</caption>
         <thead>
