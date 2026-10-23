@@ -146,3 +146,27 @@ prior redirect ruleset JSON and the full upload manifest are in
 **Still not verified.** The full route list is still unenumerated; the second ElevenLabs agent id on
 the custom domain is still unexplained; the financial model behind the valuations is the operator's
 and remains unaudited.
+
+
+## The same route is served two different ways (verified 24 Oct 2026)
+
+`/tearsheet/` resolves on **both** hosts, from one Pages project, but the bytes differ:
+
+| Host | Bytes | Edge | Adds |
+|---|---|---|---|
+| `black.industries/tearsheet/` | 22,182 | none (direct to Pages) | — |
+| `pitch.black.industries/tearsheet/` | 23,209 | Worker `pbi-edge` (`x-pbi-edge: 1`) | ElevenLabs ConvAI widget, sponsor footer, second agent id |
+
+This is **expected, not drift**. The landing page links the apex form
+(`https://black.industries/tearsheet/`), so the visitor arriving from the doorway gets the clean
+document with no voice widget — which is the right outcome for a confidential investor page. The
+same asymmetry applies to every route on this project, not just the new ones.
+
+Consequence to know before "fixing" it: any future verification that compares the two hosts
+byte-for-byte on this project will differ on every page, by design. Compare the substantive
+document (both ABNs, the figures) or compare `pages.dev` origin to `pages.dev` origin.
+
+Also carried over from the worker, pre-existing and unexplained: `agent_8601m4h9t479esv91p6b0qxm62j3`
+is injected on the pitch host and appears **nowhere** in any local tree. It is now present on the
+new investor pages too, as a consequence of the worker's per-host agent map, not of anything added
+in this release.
