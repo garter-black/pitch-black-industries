@@ -269,3 +269,27 @@ Unknown paths (`/nope-does-not-exist`, `/.env`, `/PROVENANCE.md`, `/upload-manif
 > `.html` siblings as clean-URL rewrites; `_redirects` and `_headers` would do the same. Anything
 > added to the deploy root becomes public — the 14→15 file manifest is the thing to diff, not the
 > directory listing of the source repo.
+
+
+## Two apex-host details worth knowing (verified 24 Oct 2026)
+
+**1. Unknown paths are handled, not dropped.** `pitch.black.industries/<anything-unknown>` returns
+`404` with the 3763-byte custom 404 page (heading, identity footer, recovery links to both
+documents). The apex behaves differently by design: any apex path outside the exception set
+(`/optin`, `/privacy`, `/terms`, `/tearsheet`, `/tearsheet/`) is caught by the zone redirect and
+`301`s to `https://pitch.black.industries/` with the path dropped. So
+`black.industries/tearsheet/some-typo` lands on the pitch homepage rather than a 404 — acceptable
+(the visitor reaches a real page), but it is a redirect, not an error, and a link checker will see
+a 301.
+
+**2. `/404.html` itself is not directly addressable.** Cloudflare Pages treats the root `404.html`
+as the not-found handler and does not serve it as a page: requesting `/404.html` returns
+`308 -> /404`. That is expected, not a break — do not "fix" it by renaming the file.
+
+> **Measurement bug to avoid, because it produced a wrong verdict here.** The first ad-hoc prober
+> used for this check returned `b""` inside its `except HTTPError` branch instead of calling
+> `e.read()`. urllib's `HTTPError` *is* a response object, so that pattern reports **0 bytes for
+> every 404/403/5xx** — and a correctly-serving custom 404 page was briefly reported as a blank
+> page. The fix is one line (`body = e.read()`) and a reusable, correct prober now lives at
+> `work/tearsheet-20261024/probe.py`. Rule: never report a status-code observation as a
+> body/content observation; read the body, whatever the status.
