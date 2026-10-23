@@ -293,3 +293,37 @@ as the not-found handler and does not serve it as a page: requesting `/404.html`
 > page. The fix is one line (`body = e.read()`) and a reusable, correct prober now lives at
 > `work/tearsheet-20261024/probe.py`. Rule: never report a status-code observation as a
 > body/content observation; read the body, whatever the status.
+
+
+## CRITICAL: the Theia radiology figures must never be published (evidence found 24 Oct 2026)
+
+The earlier local search for the Theia claim evidence **wrongly concluded "nothing exists"** because it
+covered too few roots. A full scoped sweep found the audit pack at:
+
+```
+C:/Hecate-Umbra/benchmarks/RADIOLOGY-45-AUDIT-20260929/     (and the duplicate at benchmarks/athena_v13/)
+```
+
+What it establishes, and why it forbids the figures:
+
+- `UMBRA-DS-20260924/VOID-DO-NOT-CITE.md` — **Rio's order, 25 September 2026**: *"Every result in this
+  folder is invalid. No lane may cite any number from it."* Reason given: every Umbra/Athena arm ran
+  with an unapproved casual Crossroads SOUL, and the item header discouraged re-research (Athena made
+  39 tool calls over 46 items = 2.4% of required research).
+- `AUDIT.md` STATUS line: *"PROVISIONAL, INTERNAL ... Nothing here goes into a paper, pitch or site
+  until a clean full 45-item rerun exists."*
+- `0.964`, `LUNA16` and `94.8` appear **nowhere** in the pack. The CheXpert/LUNA16 hits in the pack are
+  only *model reasoning text* about public datasets (CheXNet/CheXpert/MIMIC-CXR/Radiopaedia), not
+  Theia benchmark results. The pack's own audits are 45-item accuracy on a different set
+  (Athena-on-Opus 40/45 provisional, stock Opus 35/45, Astra 29/45, Harrison 25/45), and its own
+  McNemar analysis calls Athena-vs-stock-Opus p=0.27 "NOT significant".
+
+**Action taken:** the tear sheet and the Monolith Paper now state that clinical benchmark results are
+under internal audit and not published, with the explicit sentence "No radiology performance figure is
+claimed here." The strings `0.964`, `94.8`, `LUNA16`, `CheXpert` and `Springer Nature accepted` are
+**absent from both published pages** — verified on the live sites, both hosts.
+
+**Rule for this repo: no number from `RADIOLOGY-45-AUDIT-20260929` may appear on a public page.** The
+one legitimate direction is the one AUDIT.md §"What would make it publishable" already names: a clean
+full 45-item rerun with the correct SOUL on every item, a banned-domain filter, matched attempts and a
+prereg hash-frozen before item 1.
