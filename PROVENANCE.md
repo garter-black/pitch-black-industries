@@ -241,3 +241,31 @@ clip. Line counts are identical across the row at every width.
 > button and would have sent you chasing a wrap problem that did not exist at desktop. Count real
 > line boxes with `Range.getClientRects()` on the text node instead. Both the false 4-line reading
 > and the true 3-line reading came from the same measurement session; only the second was correct.
+
+
+## 404 fix: unknown paths no longer return the homepage (24 Oct 2026)
+
+This project served **every unmatched path as HTTP 200 with the homepage** — a soft-404. It was
+first recorded in this lane on 18 October 2026 against the `/optin` work and left open, so it has
+been live for at least eight days.
+
+The practical harm is not SEO alone. `/.env`, `/PROVENANCE.md`, `/upload-manifest.json` and
+`/RELEASE-RECEIPT.json` all answered `200 OK` with `text/html`, so any availability or link checker
+would report them as present. (Nothing sensitive was actually served: the response body was the
+homepage, the deploy directory holds only the 14 expected files, no secret string appeared in any
+response, and `/../.env` and `/%2e%2e/.env` both returned `400`.)
+
+**Fix:** added `404.html` to the deploy root. Cloudflare Pages serves it for unmatched paths with a
+real `404` status and `noindex`. The page is house-styled and carries the identity footer
+(CIS ABN 42 689 181 208), plus links to the tear sheet and the Monolith Paper.
+
+**Verified:** 20-route baseline captured before the change and re-probed after — `0` routes changed.
+Unknown paths (`/nope-does-not-exist`, `/.env`, `/PROVENANCE.md`, `/upload-manifest.json`,
+`/random/deep/x`) now all return `404` and no longer serve the homepage. Real files (`/tearsheet/`,
+`/monolith-paper/`, `/privacy/`, `/optin/`, the profile PDF and all `_pbi/` assets) are unchanged.
+
+> Note for the next change here: the deploy is not buildless in the sense of being safe to upload
+> blindly. Cloudflare Pages treats a root `404.html` as the not-found handler and treats single-file
+> `.html` siblings as clean-URL rewrites; `_redirects` and `_headers` would do the same. Anything
+> added to the deploy root becomes public — the 14→15 file manifest is the thing to diff, not the
+> directory listing of the source repo.
