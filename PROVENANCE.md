@@ -170,3 +170,32 @@ Also carried over from the worker, pre-existing and unexplained: `agent_8601m4h9
 is injected on the pitch host and appears **nowhere** in any local tree. It is now present on the
 new investor pages too, as a consequence of the worker's per-host agent map, not of anything added
 in this release.
+
+
+## Post-release verification of the landing deck (24 Oct 2026)
+
+Run after adding the doorway slide (25 -> 26 slides) and normalising typography. Recorded because
+four of these were things a reviewer would reasonably assume were never checked.
+
+**Fonts.** The landing deck does **not** depend on a webfont — it resolves to
+`"Helvetica Neue", Helvetica, Arial, sans-serif`, so it renders identically if Google Fonts is
+unreachable. The two new documents `/tearsheet/` and `/monolith-paper/` **do** load Inter and
+Cormorant Garamond (3 Google Fonts links each, `document.fonts.status` = loaded, both families
+resolving). If those CDNs ever become a policy problem, those two pages are the ones to self-host.
+
+**No slide-count dependency.** Grepped for `slides.length`, `slideIndex`, `slideCount`, `totalSlides`
+and bare integers — there is no hardcoded slide count or index anywhere in the deck's JS, so
+inserting the doorway slide does not shift any logic. (The `25` occurrences in the file are dates.)
+
+**Engines still live after the insert.** 3D ecosystem initialises (16 vertices, 32 edges, 9 nodes)
+and responds to drag (vertex transform changes on mousedown/mousemove). The `#pbi-world` canvas
+mounts and `pbi-world-on` is set. `elevenlabs-convai` is injected. IntersectionObserver runs.
+
+**Every slide reveals.** All 26 slides reach `opacity: 1` with `.visible` applied when scrolled to.
+
+> Measurement trap, recorded so the next check does not repeat it: the `.content` rule is
+> `transition: opacity 1s ease-out`, so a reveal check that samples immediately after scrolling
+> reads ~0.1 and looks like 22 of 26 slides are blank. The browser harness also caps a single
+> `Runtime.evaluate` at 5s, so a loop over 26 slides with a wait inside it times out. Scroll in one
+> call, wait in the host language, read in the next. A false-negative here would have sent someone
+> chasing a "broken fade" that does not exist.
