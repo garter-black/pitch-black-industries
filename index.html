@@ -999,6 +999,90 @@
     @media (max-height: 620px) and (max-width: 420px) { .eco-scene { --eco-fit: 0.44; } }
 </style>
 
+<style id="pbi-typography-normalise">
+    /* Typographic normalisation, 24 Oct 2026.
+       Measured on the live deck before this pass, the body prose was inconsistent
+       in three ways at once:
+         - reading measure 97 characters per line (ideal is 60-75), because body
+           text ran the full 850px .content width;
+         - body size jumping between 11.5px, 13.6px, 14px and 15.2px slide to
+           slide, so consecutive slides did not share a text size;
+         - alignment flipping between centred (most prose) and left (#papers).
+       This block sets one measure and one rhythm for deck prose. It deliberately
+       does NOT touch the data grids (.idx, .gmap, .pbi-menu, .panth), the hero,
+       the 3D ecosystem, the tables or the legal disclaimer - those are not prose
+       and are meant to run wide. */
+    :root {
+        --prose-measure: 66ch;   /* ~620px at the body size below */
+        --prose-size: 1rem;
+        --prose-leading: 1.75;
+    }
+
+    /* one body size and rhythm for every prose paragraph in the deck */
+    .slide .content > p,
+    .slide .inner > p,
+    .slide .content .preprint-notes p {
+        font-size: var(--prose-size);
+        line-height: var(--prose-leading);
+        letter-spacing: .012em;
+        margin-bottom: 1.15rem;
+    }
+    /* keep the measure readable without breaking the centred look */
+    .slide .content > p { max-width: var(--prose-measure); margin-left: auto; margin-right: auto; }
+    /* the papers slide is a left-aligned document list; keep it left but give it
+       the same measure so the two alignments differ only in axis, not in width */
+    .slide .inner > p { max-width: var(--prose-measure); }
+
+    /* consistent eyebrow -> title -> body rhythm regardless of which slides
+       happen to carry an h3 eyebrow */
+    .slide .content > h3 { margin-bottom: .9rem; }
+    .slide .content > h2 { margin-bottom: 1.5rem; }
+    .slide .content > h3 + h2 { margin-top: 0; }
+
+    /* one heading scale for the deck */
+    .slide .content > h2 { font-size: clamp(1.15rem, 2.1vw, 1.45rem); line-height: 1.25; }
+
+    /* The papers slide (research notes) holds its prose INSIDE .preprint-notes
+       and .preprint-list, so the direct-child rules above miss it - and its local
+       <style> block sets its own sizes. It was rendering at 13.6-14px beside 16px
+       neighbours. Bring it onto the same rhythm, keeping its left alignment and
+       its document-list character. */
+    /* Specificity note: this slide carries its OWN <style> block inside #papers
+       in the body, so an identical-specificity rule in the head loses on source
+       order. These selectors carry an extra class to outrank it. */
+    .slide#papers .preprint-notes p,
+    .slide#papers .preprint-list a,
+    .slide#papers .preprint-list li {
+        font-size: var(--prose-size);
+        line-height: var(--prose-leading);
+        letter-spacing: .012em;
+    }
+    #papers .preprint-notes { max-width: var(--prose-measure); }
+    #papers .preprint-list { max-width: var(--prose-measure); }
+    /* its eyebrow was styled as a 12px h2; align it with the deck eyebrow scale */
+    #papers .preprint-notes h2 { font-size: .75rem; }
+    /* links in the list are prose in a link's clothing - keep them readable */
+    #papers .preprint-list a { padding: .3rem 0; }
+
+    @media (max-width: 768px) {
+        :root { --prose-size: .95rem; --prose-leading: 1.7; }
+        .slide .content > p, .slide .inner > p { max-width: 100%; }
+        #papers .preprint-notes, #papers .preprint-list { max-width: 100%; }
+
+        /* The doorway is the key call to action; it should not need a scroll on a
+           phone. This slide's own paddings plus the 1rem body size added ~105px of
+           overflow at 390x844, so tighten its own vertical rhythm on small screens
+           rather than shrinking the type back down. */
+        #investors { padding-top: 5vh; padding-bottom: 4vh; }
+        #investors .pbi-hook { margin: 1.1rem 0 .9rem; }
+        #investors .pbi-sub { line-height: 1.7; }
+        #investors .pbi-menu--docs { margin-top: 1rem; }
+        #investors .pbi-menu--docs li { padding: .55rem 0; }
+        #investors .pbi-conf { margin-top: .9rem; }
+        #investors .pbi-doc { padding: 10px 14px; }
+    }
+</style>
+
 </head>
 <body>
 
