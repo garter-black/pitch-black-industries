@@ -220,3 +220,24 @@ suppressed the `world.css` radial vignette on that slide.
 
 Verified after the fix: `#void`, `#investors` and `#profile` all `rgb(0,0,0)` at `z-index: 6`;
 `#hero` transparent at `auto`; slide order `void -> investors -> profile -> hero` unchanged.
+
+
+## The third CTA button wrapped ragged on small screens (24 Oct 2026)
+
+Adding "Investor tear sheet" to the `#profile` CTA row made three buttons where the pre-existing
+rule assumed two: `#profile .pbi-ctas { flex-direction: row }` with `flex: 1` on each. At 360px each
+button got ~97px, so **every** label wrapped; at 320px "Investor tear sheet" took **three** text
+lines while its siblings took two, which reads as a broken layout.
+
+Fix: let the row wrap two-per-button (`flex: 1 1 44%`), and below 340px go one per row
+(`flex: 1 1 100%`).
+
+Measured after, at 1440 / 1280 / 820 / 430 / 390 / 375 / 360 / 320: every label on ONE text line,
+no button past the slide's right edge, no horizontal page overflow, and the slide itself does not
+clip. Line counts are identical across the row at every width.
+
+> Measurement trap: estimating "how many lines is this label" from `boxHeight / lineHeight` is
+> wrong — the box height includes vertical padding, so that method reported 4-5 lines for every
+> button and would have sent you chasing a wrap problem that did not exist at desktop. Count real
+> line boxes with `Range.getClientRects()` on the text node instead. Both the false 4-line reading
+> and the true 3-line reading came from the same measurement session; only the second was correct.

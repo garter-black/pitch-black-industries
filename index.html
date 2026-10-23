@@ -1083,6 +1083,21 @@
            phone. This slide's own paddings plus the 1rem body size added ~105px of
            overflow at 390x844, so tighten its own vertical rhythm on small screens
            rather than shrinking the type back down. */
+        /* The "What we sell" CTA row now holds THREE buttons. The pre-existing
+           rule forces flex-direction: row with flex:1 on each, so at 360px they
+           each get ~97px: every label wraps, and at 320px "Investor tear sheet"
+           wraps to THREE text lines while its siblings take two - visually
+           ragged. Let the row wrap two-per-line instead, which gives each button
+           enough width to hold its label on one line. */
+        #profile .pbi-ctas { flex-wrap: wrap; gap: 8px; }
+        #profile .pbi-btn { flex: 1 1 44%; min-width: 0; }
+        /* At 320px two-up still leaves ~134px per button and "Company profile"
+           wraps while its sibling does not. Below 340px go one per row so every
+           label sits on a single line. */
+        @media (max-width: 340px) {
+            #profile .pbi-btn { flex: 1 1 100%; }
+        }
+
         #investors { padding-top: 5vh; padding-bottom: 4vh; }
         #investors .pbi-hook { margin: 1.1rem 0 .9rem; }
         #investors .pbi-sub { line-height: 1.7; }
