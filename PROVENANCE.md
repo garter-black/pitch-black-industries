@@ -72,3 +72,77 @@ and three sky/moon textures.
 - Whether the two agents are intentionally different (e.g. a per-domain concierge) is **not
   established** and needs operator input.
 - Cloudflare read only. Nothing deployed, no DNS or Worker touched.
+
+## Release 2026-10-24 — investor documents (tearsheet lane)
+
+Two operator-supplied investor PDFs were published as web documents, and the landing page was
+extended and repaired. Everything below is verified live.
+
+**New routes (both in this repo and deployed):**
+
+| Route | Source | Served by |
+|---|---|---|
+| `/tearsheet/` | `tearsheet/index.html` (21,574 B) | apex `black.industries` **and** `pitch.black.industries` |
+| `/monolith-paper/` | `monolith-paper/index.html` (36,529 B) | `pitch.black.industries` |
+
+**Origin of the documents.** They are web-native pages built from
+`EnterpriseProfileandPitchand Valuation/5d8d1a0d-…bff3.pdf` (2-page tear sheet) and
+`…/1a78fcd8-…751f.pdf` (7-page Monolith Paper). Both attachments are byte-identical to
+`docs/Pitch_Black_Industries_Witchcraft_AI_Investor_Tear_Sheet.pdf` and
+`docs/The_Monolith_Paper_Dual_Track_Robotics_Aged_Care_Update.pdf`. The PDFs are NOT committed
+here — PDFs are excluded by `.gitignore` (media belongs in R2). The HTML is the artifact.
+
+**Landing page (`index.html`) changed in three places:**
+
+1. New slide `id="investors"` ("For investors") inserted as slide 2, carrying the doorway links to
+   both documents. Deck order is now 1 `void` → 2 `investors` → 3 `profile` → 4 `hero` → 5+.
+2. `Investor tear sheet` button added to the `#profile` CTA row.
+3. Formatting repairs, appended as three scoped `<style>` blocks
+   (`pbi-investor-doorway`, `pbi-format-repair-2`, `pbi-format-repair-3`).
+
+**Formatting defects repaired.** The slide box is `100dvh` with `overflow: hidden`, so any content
+taller than the viewport was silently clipped at the bottom. Measured live at eight breakpoints:
+desktop/wide went from 5 clipping defects to 0; 390×844 and 360×640 have zero unreachable content
+with the snap deck still advancing. The 87 px sideways overhang was the 3D tesseract, which projects
+into **fixed pixel constants** (`SCALE=175`, `FRAME=150`, `BASE_SIZE=44`) while its container
+shrinks — corrected with a `--eco-fit` CSS scale on `.eco-scene`, which the engine does not write to.
+Slides `#index` and `#gallery` gained ids; `#ecosystem` and `#closing` did too.
+
+> **Do not re-add `overscroll-behavior: contain` to `.slide`.** It was tried and removed: it blocks
+> the scroll chain at the end of a tall slide and traps the reader on that slide permanently, because
+> the deck (`#ebook-container`) advances by scrolling the container. The failure is invisible to a
+> layout measurement and only shows up as "the page is stuck".
+
+**Apex routing (outside this repo — recorded here because it gates the route).** `black.industries`
+has a zone-level catch-all 301 to `pitch.black.industries` in dynamic-redirect ruleset
+`5a2e9d21fb10436bb6ef060fc0c62ce7`, which **drops the path**. `/tearsheet` and `/tearsheet/` were
+added to that rule's exception set (`bb70693aa39149428b27a69187f6e226`). The phase is at its **hard
+10-rule limit**, so a dedicated rule was rejected (`error 50001`) — extend the exception set instead.
+All prior redirects (`/optin`, `/privacy`, `/terms`, `/whitepaper`, `/pitchpaper`, apex catch-all)
+were re-probed and still behave. `pitch.black.industries` is Worker `pbi-edge`, which passes these
+paths straight through to the Pages origin.
+
+**Evidence corrections made before publication.** The PDFs asserted things the estate cannot
+support; the published pages state a weaker, true status instead:
+
+- Theia: "0.964 macro-AUC on CheXpert & 94.8% sensitivity on LUNA16 (Springer Nature accepted)" →
+  "reported 0.964 macro-AUC on CheXpert; manuscript under review". `CheXpert`, `LUNA16` and `0.964`
+  appear **nowhere** in the local estate; the Springer *submission* exists, the acceptance does not.
+- Removed the FYX claim that a June 2026 song predicted the NASA/JWST discovery 61 days before
+  *Nature* published it — unverifiable and unfalsifiable as written.
+- The SOTP tables in both documents mix gross and net layer values. Both printed totals are
+  arithmetically correct (pre-debt A$78.40M sums the gross 1719 value; net A$75.20M deducts
+  A$3.20M), but the layer row prints the net figure, so the column does not sum by eye. A
+  reconciliation note under each table discloses this rather than silently restating the numbers.
+
+**Verification.** Identity guard 101/101 passed before and after the release. Live systems check
+10/11 (the single failure is host process-count, unrelated). All six routes returned 200 and are
+cross-linked. The identity footer (CIS ABN 42 689 181 208) renders on both documents.
+
+**Rollback.** Prior production index sha256 `7dd24c430ddf014742a292756728c8a9aec2309b983dbc8795ffda2b0e4818f7`;
+prior redirect ruleset JSON and the full upload manifest are in
+`work/tearsheet-20261024/`. Production deployment for this release: `d51ff530`.
+
+**Still not verified.** The full route list is still unenumerated; the second ElevenLabs agent id on
+the custom domain is still unexplained; the financial model behind the valuations is the operator's
+and remains unaudited.

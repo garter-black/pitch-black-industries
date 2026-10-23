@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Investor Tear Sheet | Pitch Black Industries</title>
+<meta name="description" content="Pitch Black Industries and Witchcraft AI - institutional investor tear sheet. Dual-engine thesis, verified compute moat, operating cash-flow engine, reconciled group SOTP and the A$200,000 anchor convertible note." />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000; --panel:#060606; --panel2:#0a0a0a;
+    --ink:#ECE7DD; --soft:#b6b1a6; --dim:#6b675f; --faint:#26241f;
+    --gold:#B8924A; --gold-bright:#D9B872; --rule:rgba(236,231,221,.10);
+    --good:#6fbf9a; --warn:#c9843f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter",sans-serif;font-weight:300;
+    line-height:1.7;letter-spacing:.012em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--gold);color:#000}
+  .serif{font-family:"Cormorant Garamond",serif}
+  a{color:var(--gold);text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 7vw}
+  .micro{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--dim);font-weight:400}
+
+  header.top{border-bottom:1px solid var(--rule);padding:26px 0}
+  header.top .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;justify-content:space-between}
+  .brand{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink)}
+  .brand span{color:var(--gold)}
+
+  .hero{padding:13vh 0 9vh;position:relative;overflow:hidden}
+  .hero h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(40px,7.4vw,104px);
+    line-height:.94;letter-spacing:-.02em;margin:26px 0 0}
+  .hero .lede{margin-top:28px;max-width:720px;font-size:clamp(14px,1.6vw,17px);color:var(--soft)}
+  .conf{margin-top:30px;border:1px solid rgba(201,132,63,.42);background:rgba(201,132,63,.06);
+    padding:14px 16px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--warn);max-width:820px}
+
+  .perim{margin-top:34px;border:1px solid var(--rule);background:var(--panel);padding:22px 24px}
+  .perim dl{display:grid;grid-template-columns:190px 1fr;gap:8px 22px;font-size:12.5px;color:var(--soft)}
+  .perim dt{color:var(--dim);font-size:10px;letter-spacing:.26em;text-transform:uppercase;padding-top:3px}
+  .docs{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+  section{padding:9vh 0;border-top:1px solid var(--rule)}
+  .secnum{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,4.6vw,54px);color:var(--gold);line-height:1}
+  h2{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(26px,3.6vw,44px);
+    line-height:1.08;letter-spacing:-.01em;margin:6px 0 0}
+  .sub{margin-top:14px;color:var(--soft);max-width:76ch}
+  h3{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:34px 0 12px}
+
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;margin-top:28px}
+  .card{border:1px solid var(--rule);background:var(--panel);padding:22px 22px 24px}
+  .card .k{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim)}
+  .card h4{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:23px;margin:8px 0 10px;color:var(--ink)}
+  .card p{font-size:13.5px;color:var(--soft)}
+
+  .tblwrap{overflow-x:auto;margin-top:22px;border:1px solid var(--rule);background:var(--panel)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+  caption{caption-side:top;text-align:left;padding:14px 16px 4px;font-size:10px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--dim)}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+  thead th{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500;
+    background:var(--panel2)}
+  tbody tr:hover{background:rgba(184,146,74,.045)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{border-top:1px solid rgba(184,146,74,.45);color:var(--ink);font-weight:500}
+  .foot-note{padding:11px 14px;border-top:1px solid var(--rule);font-size:11px;color:var(--dim)}
+
+  .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--rule);
+    border:1px solid var(--rule);margin-top:26px}
+  .stat div{background:var(--panel);padding:20px 18px}
+  .stat .n{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3vw,36px);color:var(--gold-bright);line-height:1}
+  .stat .l{margin-top:8px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+
+  ul.clean{list-style:none;margin-top:16px}
+  ul.clean li{position:relative;padding:9px 0 9px 24px;font-size:13.5px;color:var(--soft);border-bottom:1px solid var(--rule)}
+  ul.clean li::before{content:"";position:absolute;left:2px;top:18px;width:7px;height:1px;background:var(--gold)}
+
+  .flag{border-left:2px solid var(--warn);padding:10px 0 10px 16px;margin-top:18px;font-size:12.5px;color:var(--dim)}
+
+  footer{border-top:1px solid var(--rule);padding:44px 0 60px;margin-top:10px}
+  footer .wrap{display:grid;gap:9px}
+  footer .e{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+  footer .a,footer .p{font-size:11px;letter-spacing:.22em;color:rgba(236,231,221,.5);text-transform:uppercase}
+  footer .c{font-size:10px;letter-spacing:.22em;color:rgba(236,231,221,.34);text-transform:uppercase;margin-top:12px}
+  footer a{color:rgba(236,231,221,.7)}
+  @media(max-width:700px){
+    .perim dl{grid-template-columns:1fr;gap:3px 0}
+    .perim dt{padding-top:12px}
+    header.top .wrap{gap:6px 14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Pitch Black Industries <span>&middot;</span> Witchcraft AI</div>
+    <div class="micro">Institutional Investor Tear Sheet</div>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="micro">Confidential &middot; Not for general distribution</div>
+  <h1 class="serif">The dual-engine<br>compounding machine.</h1>
+  <p class="lede">An autonomous software factory running at 85&ndash;99% gross margins beside a
+  zero-CapEx use-class conversion platform. Eight operating lines, a 40-building pipeline,
+  and a reconciled group valuation &mdash; with the arithmetic shown.</p>
+
+  <div class="conf">Confidential &mdash; for wholesale &amp; sophisticated investors only
+  (Corporations Act 2001 (Cth) s.708)</div>
+
+  <div class="perim">
+    <dl>
+      <dt>Corporate perimeter</dt>
+      <dd>Cognitive Intelligence Services Pty Ltd (ABN 42 689 181 208) &middot; HoldCo &amp; AI IP<br>
+          Butterfly Kingdom NSW Pty Ltd t/a Witchcraft AI (ABN 11 691 050 969) &middot; witch.codes<br>
+          Daylight Fireflies Pty Ltd ATF Rio Kho Family Trust (OpCo)</dd>
+      <dt>Founding principal</dt>
+      <dd>Rio Ezra Kho (Jesse) &mdash; 100% ASIC Section 201B statutory governance</dd>
+      <dt>Commonwealth register</dt>
+      <dd>Cognitive Intelligence Services ABN 42 689 181 208 &middot; Butterfly Kingdom NSW Pty Ltd ABN 11 691 050 969</dd>
+    </dl>
+    <div class="docs">
+      <a href="https://pitchpaper.black.industries/">pitchpaper.black.industries</a>
+      <a href="https://whitepaper.black.industries/">whitepaper.black.industries</a>
+      <a href="https://redpaper.black.industries/">redpaper.black.industries</a>
+      <a href="https://sxasx.garter.app/">sxasx.garter.app</a>
+    </div>
+  </div>
+</div>
+
+<!-- 01 -->
+<section>
+  <div class="wrap">
+    <div class="secnum">01</div>
+    <h2>Executive investment thesis</h2>
+    <p class="sub">Pitch Black Industries operates a dual-engine compounding machine.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="k">Engine A</div>
+        <h4>Autonomous Software Factory</h4>
+        <p>A swarm of 20 persistent AI engines operating at 85&ndash;99% gross software margins,
+        processing 20&nbsp;B to 200&nbsp;B+ tokens per month with a 99%+ prompt cache hit rate.</p>
+      </div>
+      <div class="card">
+        <div class="k">Engine B</div>
+        <h4>Zero-CapEx HBU Real Estate</h4>
+        <p>Acquires under-utilised commercial and boarding assets near Sydney transit and medical
+        hubs, then executes 60&ndash;90-day statutory use-class conversions into Co-Living
+        (+20% uplift) or Medical Centres (+40% uplift).</p>
+      </div>
+    </div>
+
+    <p class="sub" style="margin-top:26px">Compressing the rollout to 36 months (40 buildings /
+    A$1.20&nbsp;B GRV) removes construction risk and generates A$6.0&nbsp;M per year in captive,
+    zero-CAC AI SaaS ARR.</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section>
+  <div class="wrap">
+    <div class="secnum">02</div>
+    <h2>Verified compute moat</h2>
+    <p class="sub">The ATHENA&ndash;HERA&ndash;HECATE trinity. By routing open and subscription reasoning
+    models through a biologically mapped 15-region / 500-module architecture (ATHENA), a thalamic gate
+    filtering 62% of input noise (&rho;<sub>s</sub> = 0.38), and a 5-layer memory database
+    (L0&ndash;L4: 280,956 turns &middot; 39,055 synapses &middot; 1.1&nbsp;ms entorhinal retrieval),
+    the system matches or outperforms frontier models at a fraction of standard inference cost.</p>
+
+    <div class="tblwrap">
+      <table>
+        <caption>Benchmark arm &middot; 27 Jul 2026 dollar-per-correct advantage</caption>
+        <thead>
+          <tr><th>Benchmark arm</th><th>Trinity</th><th>Frontier baseline</th>
+              <th class="num">Trinity cost</th><th class="num">Frontier est.</th><th>Advantage (DPC)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Humanity&rsquo;s Last Exam (HLE 30-Q strict / generous)</td><td>20.0% / 30.0%</td>
+              <td>3.0% (Opus 5)</td><td class="num">US$1.91</td><td class="num">~US$80.00</td>
+              <td>251.6&times;&ndash;377.4&times; cheaper per correct answer</td></tr>
+          <tr><td>LiveBench curated (50-Q, contamination-free)</td><td>82.00% (41/50)</td>
+              <td>77.22% (Opus 4.8)</td><td class="num">US$0.37</td><td class="num">~US$32.00</td>
+              <td>91.2&times; cheaper &middot; +4.78 pp</td></tr>
+          <tr><td>HumanEval first-30 (Hive Swarm)</td><td>100.00% (30/30)</td>
+              <td>98.20% (Opus 4.5)</td><td class="num">&lt;US$0.30</td><td class="num">~US$24.00</td>
+              <td>82.8&times; cheaper at 100% ceiling</td></tr>
+          <tr><td>GPQA Diamond clean run (198-Q PhD level)</td><td>63.60% (126/198)</td>
+              <td>65.0% human PhD</td><td class="num">US$3.22</td><td class="num">~US$114.00</td>
+              <td>29.2&times; cheaper at PhD parity</td></tr>
+          <tr><td>Hoeflin Mega / Titan Test (48-Q)</td><td>40&ndash;42 / 48 (IQ 169&ndash;172)</td>
+              <td>36/48 Prometheus</td><td class="num">US$0.05</td><td class="num">~US$15.00</td>
+              <td>Mega Society 99.9994th percentile for 5&cent;</td></tr>
+          <tr><td>Production scale (1&ndash;3 AIs &rarr; 20 AIs)</td><td>20&nbsp;B &rarr; 200&nbsp;B+ tok/mo</td>
+              <td>25,700 tok/turn audit</td><td class="num">99%+ KV-cache</td><td class="num">91.4% cold</td>
+              <td>&gt;90% compute cost reduction via warm memory</td></tr>
+        </tbody>
+      </table>
+      <div class="foot-note">Cost and score figures reproduce the operator-confirmed v3 audit
+      (27 Jul 2026). Ratios are cost-per-correct-answer comparisons against the stated frontier
+      baselines, not general capability claims.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section>
+  <div class="wrap">
+    <div class="secnum">03</div>
+    <h2>Operating cash-flow engine</h2>
+    <p class="sub">Eight-line software and operating portfolio &mdash; Year 1 run-rate
+    (pitchpaper Ch. 03 &amp; Ch. 05).</p>
+
+    <div class="tblwrap">
+      <table>
+        <caption>8-line software &amp; operating portfolio &middot; Year 1 run-rate</caption>
+        <thead>
+          <tr><th>Line &amp; engine</th><th>Core capability &amp; commercial mechanism</th>
+              <th class="num">Win prob.</th><th class="num">Yr 1 base ARR</th><th class="num">Yr 1 bull ARR</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Workforce (Cassandra + Hera)</td><td>Sub-200&nbsp;ms front desk (&lt;15&nbsp;ms recall) + autonomous voice/SMS shift-cover negotiation</td><td class="num">~60%</td><td class="num">A$159k</td><td class="num">A$480k</td></tr>
+          <tr><td>2. Black Shift (Hedone Creator Ops)</td><td>24/7 persona-persistent creator CRM, PPV optimisation &amp; operations ($145k SDE)</td><td class="num">~45%</td><td class="num">A$360k</td><td class="num">A$820k</td></tr>
+          <tr><td>3. Fireflies (Garter.app / Tech)</td><td>Venue booking, guest verification &amp; management software for council-approved venues ($100k SDE)</td><td class="num">~70%</td><td class="num">A$200k</td><td class="num">A$450k</td></tr>
+          <tr><td>4. Valuations (Hestia AVM &middot; witchcraft.homes)</td><td>Automated valuation engine scanning 14 distressed seller signals ($22&ndash;$40 PDF reports)</td><td class="num">~35%</td><td class="num">A$60k</td><td class="num">A$250k</td></tr>
+          <tr><td>5. DA-Data, Eos DailyDeals &amp; Demeter</td><td>Planning lead feeds ($30k), $1k automated agency web builds ($30k), media ($10k)</td><td class="num">5&ndash;35%</td><td class="num">A$70k</td><td class="num">A$600k</td></tr>
+          <tr><td>6. Deep-Tech Moonshots (Theia, Circe)</td><td>Theia: clinical radiology AI (0.964 macro-AUC reported on CheXpert; manuscript under review). Circe: &lt;3&nbsp;BPM 4D radar</td><td class="num">3&ndash;8%</td><td class="num">Free call option</td><td class="num">Convex upside</td></tr>
+          <tr class="total"><td>Total operating software basket</td><td>Bear: A$335k ARR (A$180k SDE)</td><td class="num">&mdash;</td><td class="num">A$849k</td><td class="num">A$2.60M</td></tr>
+        </tbody>
+      </table>
+      <div class="foot-note">Base basket: A$849k ARR &middot; A$480k SDE &middot; 57% margin.
+      Bull basket: A$2.60M ARR. Line items sum to the printed totals.</div>
+    </div>
+
+    <h3>3-year / 40-building zero-CapEx HBU platform (1719 &rarr; sxasx.garter.app)</h3>
+    <ul class="clean">
+      <li><strong>Zero construction risk.</strong> Acquiring existing partitioned commercial and boarding
+      envelopes bypasses multi-year approvals and construction supply-chain inflation; conversions complete
+      in 60&ndash;90 days.</li>
+      <li><strong>Recession-proof asymmetry.</strong> At +40% medical HBU, a building&rsquo;s post-crash value
+      remains 1.40 &times; 0.80 = 112% of original purchase price &mdash; +60% return on 20% equity,
+      preserving equity and refinancing capacity.</li>
+      <li><strong>1719 flagship balance sheet (SPV2).</strong> A$7.50&nbsp;M as-is carrying value against
+      A$3.20&nbsp;M senior mortgage debt (42.7% LVR &middot; A$4.30&nbsp;M net equity today). Medical/Co-Living
+      HBU lifts value to A$10.50&nbsp;M (A$7.10&nbsp;M net equity; A$8.40&nbsp;M gross / A$5.00&nbsp;M net in a
+      &minus;20% crash). A 75% LVR refinancing releases A$4.48&nbsp;M&ndash;A$4.68&nbsp;M in cash
+      (A$2.90&nbsp;M during a crash) to self-fund initial acquisition deposits.</li>
+      <li><strong>Captive AI SaaS lock-in.</strong> All 40 buildings license Hera, Cassandra, Circe and Theia
+      at A$150k/yr/building &mdash; A$6.0&nbsp;M/year in captive, zero-CAC ARR by Month 36.</li>
+    </ul>
+
+    <div class="stat">
+      <div><div class="n">40</div><div class="l">Buildings / 36 months</div></div>
+      <div><div class="n">A$1.20B</div><div class="l">Gross realisation value</div></div>
+      <div><div class="n">A$960M</div><div class="l">GRV in &minus;20% crash</div></div>
+      <div><div class="n">A$6.0M</div><div class="l">Captive AI ARR / yr</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section>
+  <div class="wrap">
+    <div class="secnum">04</div>
+    <h2>Reconciled group SOTP</h2>
+    <p class="sub">Sum-of-the-parts by segment. The upper figure in each layer is the gross
+    (pre-debt) value; the lower figure is net of the A$3.20&nbsp;M senior mortgage.</p>
+
+    <div class="tblwrap">
+      <table>
+        <caption>Consolidated group SOTP &middot; pre-debt and net</caption>
+        <thead>
+          <tr><th>Valuation layer</th><th>Published methodology</th>
+              <th class="num">Conservative floor (&minus;20% crash)</th>
+              <th class="num">Base case (unstressed)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Witchcraft AI &amp; software option basket</td>
+              <td>pitchpaper Ch. 07 &mdash; probability-weighted E[V] = &Sigma;P<sub>k</sub>V<sub>k</sub> (seed)</td>
+              <td class="num">A$6.20M</td><td class="num">A$11.50M &ndash; A$21.50M</td></tr>
+          <tr><td>2. 1719 flagship net equity (after A$3.2M debt)</td>
+              <td>As-is A$7.5M &rarr; A$10.5M medical HBU (+40%)</td>
+              <td class="num">A$8.40M gross / A$5.00M net</td><td class="num">A$10.50M gross / A$7.10M net</td></tr>
+          <tr><td>3. 3-year / 40-building conversion NPV (A$960M crash / A$1.20B base)</td>
+              <td>36-month 40-building zero-CapEx rollout</td>
+              <td class="num">A$58.40M (crash NPV)</td><td class="num">A$95.00M (base NPV)</td></tr>
+          <tr><td>4. Operating SDE &amp; arbitrage floor</td>
+              <td>Multiples method (pitchpaper Ch. 06A) / anchor note conversion strike</td>
+              <td class="num">A$5.40M</td><td class="num">A$5.40M</td></tr>
+          <tr class="total"><td>Total group enterprise value (pre-debt)</td>
+              <td>Consolidated SOTP &mdash; software + flagship asset + 40-building platform</td>
+              <td class="num">A$78.40M</td><td class="num">A$122.40M &ndash; A$132.40M</td></tr>
+          <tr><td>Less: current 1719 senior mortgage debt</td>
+              <td>Senior facility secured against flagship asset, post-HBU LVR</td>
+              <td class="num">&minus;A$3.20M (30.5% LVR)</td><td class="num">&minus;A$3.20M (30.5% LVR)</td></tr>
+          <tr class="total"><td>Net group equity value today</td>
+              <td>Scaling to A$233.9M&ndash;A$340M+ by Month 36</td>
+              <td class="num">A$75.20M</td><td class="num">A$119.20M &ndash; A$129.20M</td></tr>
+        </tbody>
+      </table>
+      <div class="foot-note">Reconciliation: the &ldquo;pre-debt&rdquo; rows are the sum of the four
+      gross layers; the &ldquo;net&rdquo; rows deduct A$3.20&nbsp;M senior debt. Every printed total
+      equals the sum of its column.</div>
+    </div>
+
+    <h3>The anchor investment instrument (pitchpaper Ch. 09)</h3>
+    <div class="grid2">
+      <div class="card">
+        <div class="k">Structure</div>
+        <h4>A$200,000 convertible note</h4>
+        <p>24-month term &middot; 8.0% simple interest &middot; 4.0% equity conversion warrant.</p>
+      </div>
+      <div class="card">
+        <div class="k">Payoff mechanics</div>
+        <h4>Payoff(V<sub>T</sub>) = A$216,000 + max(0.04&nbsp;V<sub>T</sub> &minus; A$216,000, 0)</h4>
+        <p>Strike cap K = A$5.40M. At V<sub>T</sub> &le; K the holder is repaid A$216,000 in cash.</p>
+      </div>
+    </div>
+    <ul class="clean">
+      <li><strong>Downside floor.</strong> 100% priority capital return of A$216,000 below A$5.40&nbsp;M,
+      backed by existing A$4.30&nbsp;M&ndash;A$7.10&nbsp;M net property equity in 1719.</li>
+      <li><strong>Upside exposure.</strong> Uncapped 4.0% conversion into both the scaling AI swarm and the
+      40-building conversion platform &mdash; an embedded call option worth A$54k&ndash;A$256k at execution.</li>
+    </ul>
+
+    <div class="flag">Figures on this page are the operator&rsquo;s forward-looking model and are not
+    audited financial statements. Valuations are estimates that depend on assumptions stated in the
+    source papers. Nothing here is financial product advice.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="e">Authorised for distribution by</div>
+    <div class="a">Rio Ezra Kho (Jesse) &mdash; Founding Principal, Accretion &amp; Arbitrage &middot;
+      Head of Research, Neurodivergence &amp; Robotics</div>
+    <div class="p">Pitch Black Industries &middot; Witchcraft AI</div>
+    <div class="p"><a href="https://witch.codes">witch.codes</a> &middot;
+      <a href="https://pitchpaper.black.industries/">pitchpaper.black.industries</a> &middot;
+      <a href="https://sxasx.garter.app/">sxasx.garter.app</a></div>
+    <div class="p">Also: <a href="https://pitch.black.industries/monolith-paper/">the Monolith Paper</a>
+      &middot; <a href="https://pitch.black.industries/#investors">all investor documents</a></div>
+    <div class="p">Direct contact: <a href="mailto:hecate@witch.codes">hecate@witch.codes</a> &middot;
+      Sydney, NSW, Australia</div>
+    <div class="c">&copy; 2026 Cognitive Intelligence Services Pty Ltd &middot; ABN 42 689 181 208 &middot;
+      Trading as Pitch Black Industries</div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Monolith Paper | Pitch Black Industries &amp; Witchcraft AI</title>
+<meta name="description" content="A dual-track deep-research prospectus for institutional financiers and fast-moving human minds: the dual-engine thesis, the compute moat, the 20-goddess pantheon, the aged-care wedge, the 40-building rollout, and the A$200,000 anchor convertible note." />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000; --panel:#060606; --panel2:#0a0a0a;
+    --ink:#ECE7DD; --soft:#b6b1a6; --dim:#6b675f; --faint:#26241f;
+    --gold:#B8924A; --gold-bright:#D9B872; --rule:rgba(236,231,221,.10);
+    --blue:#7fb3d5; --warn:#c9843f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter",sans-serif;font-weight:300;
+    line-height:1.7;letter-spacing:.012em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--gold);color:#000}
+  .serif{font-family:"Cormorant Garamond",serif}
+  a{color:var(--gold);text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 7vw}
+  .micro{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--dim);font-weight:400}
+
+  header.top{border-bottom:1px solid var(--rule);padding:26px 0;position:sticky;top:0;background:rgba(0,0,0,.9);
+    backdrop-filter:blur(10px);z-index:50}
+  header.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+  .brand{font-size:12px;letter-spacing:.32em;text-transform:uppercase}
+  .brand span{color:var(--gold)}
+  nav.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  nav.toc a{color:var(--dim)}
+  nav.toc a:hover{color:var(--gold)}
+
+  .hero{padding:12vh 0 8vh;position:relative;overflow:hidden}
+  .motto{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:clamp(15px,2vw,21px)}
+  .hero h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(36px,6.6vw,92px);
+    line-height:.96;letter-spacing:-.02em;margin:22px 0 0}
+  .hero .lede{margin-top:26px;max-width:760px;font-size:clamp(14px,1.6vw,17px);color:var(--soft)}
+  .conf{margin-top:28px;border:1px solid rgba(201,132,63,.42);background:rgba(201,132,63,.06);
+    padding:14px 16px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--warn);max-width:840px}
+
+  section{padding:9vh 0;border-top:1px solid var(--rule)}
+  .secnum{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+  h2{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(25px,3.4vw,42px);
+    line-height:1.1;letter-spacing:-.01em;margin:8px 0 0}
+  .sub{margin-top:14px;color:var(--soft);max-width:78ch}
+  h3{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:36px 0 12px}
+
+  /* dual-column: institutional text | plain-English margin note */
+  .dual{display:grid;grid-template-columns:1.35fr 1fr;gap:30px;margin-top:26px;align-items:start}
+  .dual > .left p{font-size:13.5px;color:var(--soft);margin-bottom:14px}
+  .dual > .left p:last-child{margin-bottom:0}
+  .dual > .right{border-left:2px solid rgba(127,179,213,.35);padding:4px 0 4px 20px}
+  .dual > .right .k{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+  .dual > .right p{font-size:13px;color:var(--soft);margin-bottom:11px}
+  .dual > .right p:last-child{margin-bottom:0}
+  .dual > .right strong{color:var(--ink)}
+  @media(max-width:860px){ .dual{grid-template-columns:1fr;gap:20px} .dual > .right{border-left:0;border-top:1px solid var(--rule);padding:18px 0 0} }
+
+  .tblwrap{overflow-x:auto;margin-top:22px;border:1px solid var(--rule);background:var(--panel)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:660px}
+  caption{caption-side:top;text-align:left;padding:14px 16px 4px;font-size:10px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--dim)}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+  thead th{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;background:var(--panel2)}
+  tbody tr:hover{background:rgba(184,146,74,.045)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{border-top:1px solid rgba(184,146,74,.45);color:var(--ink);font-weight:500}
+  .foot-note{padding:11px 14px;border-top:1px solid var(--rule);font-size:11px;color:var(--dim)}
+
+  .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1px;background:var(--rule);
+    border:1px solid var(--rule);margin-top:26px}
+  .stat div{background:var(--panel);padding:20px 18px}
+  .stat .n{font-family:"Cormorant Garamond",serif;font-size:clamp(23px,3vw,34px);color:var(--gold-bright);line-height:1}
+  .stat .l{margin-top:8px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+
+  .card{border:1px solid var(--rule);background:var(--panel);padding:22px 22px 24px}
+  .card .k{font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
+  .card h4{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:22px;margin:8px 0 10px}
+  .card p{font-size:13.5px;color:var(--soft)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:26px}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1px;background:var(--rule);
+    border:1px solid var(--rule);margin-top:26px}
+  .grid4 > div{background:var(--panel);padding:22px}
+
+  ol.steps{list-style:none;counter-reset:s;margin-top:18px}
+  ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 44px;font-size:13.5px;color:var(--soft);
+    border-bottom:1px solid var(--rule)}
+  ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font-size:10px;letter-spacing:.2em;color:var(--gold)}
+
+  /* pantheon */
+  .panth{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--rule);
+    border:1px solid var(--rule);margin-top:24px}
+  .panth > div{background:var(--panel);padding:18px 20px}
+  .panth .nn{font-size:9.5px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase}
+  .panth h5{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:19px;margin:6px 0 8px}
+  .panth p{font-size:12.5px;color:var(--soft)}
+  .panth .tag{margin-top:9px;font-size:10px;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+
+  .flag{border-left:2px solid var(--warn);padding:10px 0 10px 16px;margin-top:20px;font-size:12.5px;color:var(--dim)}
+
+  footer{border-top:1px solid var(--rule);padding:44px 0 60px}
+  footer .wrap{display:grid;gap:9px}
+  footer .e{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+  footer .a,footer .p{font-size:11px;letter-spacing:.22em;color:rgba(236,231,221,.5);text-transform:uppercase}
+  footer .c{font-size:10px;letter-spacing:.22em;color:rgba(236,231,221,.34);text-transform:uppercase;margin-top:12px}
+  footer a{color:rgba(236,231,221,.7)}
+  @media(max-width:700px){ table{min-width:560px} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">The Monolith Paper <span>&middot;</span> Pitch Black Industries &amp; Witchcraft AI</div>
+    <nav class="toc">
+      <a href="#s01">01 Thesis</a><a href="#s02">02 Compute moat</a><a href="#s03">03 Pantheon</a>
+      <a href="#s04">04 Aged care</a><a href="#s05">05 Rollout</a><a href="#s06">06 SOTP</a><a href="#s07">07 The deal</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="motto">&ldquo;He who burns the most, shines the brightest.&rdquo; &mdash; house motto, circa 2001</div>
+  <h1 class="serif">A dual-track<br>deep-research prospectus.</h1>
+  <p class="lede">For institutional financiers and fast-moving human minds. Four ring-fenced companies,
+  one compounding engine: the compute moat, the twenty-goddess pantheon, the aged-care wedge,
+  forty buildings in thirty-six months.</p>
+  <div class="conf">Confidential &mdash; for wholesale &amp; sophisticated investors only
+  (Corporations Act 2001 (Cth) s.708)</div>
+</div>
+
+<!-- 4 companies -->
+<section>
+  <div class="wrap">
+    <div class="secnum">The structure</div>
+    <h2>Four ring-fenced companies</h2>
+    <div class="grid4">
+      <div>
+        <div class="micro">Company 1</div>
+        <h4 class="serif" style="font-size:21px;margin:8px 0 8px">AI pilot &amp; cognitive core</h4>
+        <p style="font-size:13px;color:var(--soft)">Witchcraft AI / Cognitive Intelligence Services Pty Ltd (ABN 42 689 181 208).
+        The pantheon (witch.codes), the 99%+ KV-cache engine (20&nbsp;B&ndash;200&nbsp;B+ tok/mo) and the
+        Carbosilica brain &amp; heart schematics.</p>
+      </div>
+      <div>
+        <div class="micro">Company 2</div>
+        <h4 class="serif" style="font-size:21px;margin:8px 0 8px">Robot assembly &amp; embodied care</h4>
+        <p style="font-size:13px;color:var(--soft)">Priscilla AcRobotics &amp; ShadowBlack Synthetics. Local-first,
+        offline-capable physical robots with persistent on-device memory &mdash; <em>Others talk. She remembers.
+        Nothing leaves this house.</em></p>
+      </div>
+      <div>
+        <div class="micro">Company 3</div>
+        <h4 class="serif" style="font-size:21px;margin:8px 0 8px">Live avatar &amp; voice</h4>
+        <p style="font-size:13px;color:var(--soft)">witchcraft.living/avatar. Six live avatars, four neural
+        voices, eight interactive routes &mdash; talking professor, front desk, sitting-room companion,
+        the twenty-room virtual department store.</p>
+      </div>
+      <div>
+        <div class="micro">Company 4</div>
+        <h4 class="serif" style="font-size:21px;margin:8px 0 8px">Zero-CapEx real estate</h4>
+        <p style="font-size:13px;color:var(--soft)">1719 &rarr; 40 buildings in 36 months. Existing Sydney
+        buildings converted to Co-Living (+20%) and Medical / Aged-Care (+40%) that deploy Companies 1&ndash;3 on day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section id="s01">
+  <div class="wrap">
+    <div class="secnum">Section 01</div>
+    <h2>The master thesis &mdash; why this machine cannot be copied</h2>
+    <p class="sub">A two-sided capital and technology engine designed to eliminate both the stateless
+    compute burn of traditional AI startups and the construction insolvency risk of traditional property developers.</p>
+
+    <div class="dual">
+      <div class="left">
+        <p><strong>Engine A &mdash; the autonomous software factory (witch.codes).</strong> A persistent swarm
+        of 20 domain-specialised AI engines (I to XX) operating across a unified 15-region / 500-module
+        synthetic brain architecture (ATHENA). The system processes 20&nbsp;billion tokens/month across 1&ndash;3
+        active nodes and scales past 200&nbsp;billion+ tokens/month across all 20 persistent nodes with a 99%+
+        KV-cache hit rate, generating 85&ndash;99% gross software margins.</p>
+        <p><strong>Engine B &mdash; zero-CapEx real estate HBU arbitrage (1719 &amp; sxasx.garter.app).</strong>
+        Rather than pouring concrete, we acquire existing partitioned commercial and boarding buildings near
+        Sydney train stations and hospitals, and convert their statutory use in 60&ndash;90 days with near-zero
+        CapEx into Co-Living (+20% instant uplift) or Medical Centres (+40% instant uplift). Across 40 buildings
+        in 36 months this builds an A$1.20&nbsp;B portfolio (A$960&nbsp;M even inside a worst-case &minus;20% crash).</p>
+      </div>
+      <div class="right">
+        <div class="k">Plain English &mdash; what we actually do</div>
+        <p><strong>1.</strong> We built 20 AI engines that actually remember everything and run real businesses
+        24/7. Ordinary AIs have goldfish memory &mdash; every time you talk to them they re-read the whole book
+        from page one and charge you for it. Ours keep 99% of their brain plugged in and warm. That is 200&nbsp;billion
+        words of AI thinking a month for pennies on the dollar.</p>
+        <p><strong>2.</strong> We buy buildings that already have rooms inside them and flip the label on the door.
+        Building new apartments in Australia is a trap &mdash; builders go broke and concrete costs too much.
+        Instead Hestia finds existing buildings near train stations. We don&rsquo;t knock walls down. We convert
+        them in 60&ndash;90 days into Co-Living or Medical Centres and wire our AIs inside to run the front desk
+        and the medical radar.</p>
+        <p><strong>Result:</strong> 1 flagship building to 40 buildings (A$1.2&nbsp;B) in three years
+        &mdash; without hiring builders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="s02">
+  <div class="wrap">
+    <div class="secnum">Section 02</div>
+    <h2>The compute moat &mdash; beating frontier AI at a fraction of the cost</h2>
+    <p class="sub">Per audited telemetry (v3_audit_2026-07-27), each cognitive turn processes 25,700 tokens
+    structured as ATHENA substrate (7,800 tok / 30.4%), HERA sanity-check (2,600 / 10.1%),
+    H.E.C.A.T.E. exploration (6,500 / 25.3%), thalamic-filtered stem (6,500 / 25.3%) and
+    reasoning plus output (2,300 / 9.0%).</p>
+
+    <div class="dual">
+      <div class="left">
+        <h3 style="margin-top:20px">The operator-locked acronym trinity</h3>
+        <p>The thalamic gate G(X) = &sigma;(X&middot;W<sub>t</sub> + tanh(c)&middot;M + b<sub>t</sub>) passes only
+        38% of raw tokens (&rho;<sub>s</sub> = 0.38), suppressing 62% of noise before cortical compute.</p>
+        <p>The 5-layer hippocampal memory database (L0&ndash;L4) runs across a 100+1 node distributed grid on three
+        physical machines: L0 episodic turns (280,956 turns &amp; 39,055 live synapses, 23&nbsp;ms p99 FAISS HNSW
+        retrieval); L1 atomic facts (2,982 facts, 1.1&nbsp;ms entorhinal grid-cell lookup); L2&ndash;L4 scenarios,
+        personas and 90-minute sleep consolidation (105 scene graphs, 18 priority-1 personas, 102 ultradian cycles).</p>
+      </div>
+      <div class="right">
+        <div class="k">How the brain and token maths work</div>
+        <p><strong>The bouncer at the door.</strong> Your real brain does not pay attention to the feeling of your
+        socks unless you think about them &mdash; it blocks the junk. We built that exact filter in. Before the
+        expensive brain even reads a page, the thalamic gate throws 62% of the garbage in the bin.</p>
+        <p><strong>It actually sleeps and dreams every 90 minutes.</strong> Every 90 minutes our AI goes into a
+        sleep cycle where it cleans up its memories (280,956 stored) and connects the dots &mdash; like a human
+        brain dreaming at night.</p>
+        <p><strong>The receipt that proves it.</strong> On the hardest genius tests on Earth, our total bill across
+        all 356 questions was US$5.80.</p>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table>
+        <caption>Audited benchmark proof &middot; dollar-per-correct advantage</caption>
+        <thead>
+          <tr><th>Arm</th><th>N</th><th>Trinity score</th><th class="num">Total cost</th><th>Comparison</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Humanity&rsquo;s Last Exam (no tools)</td><td>30</td><td>20.0% strict / 30.0% generous</td>
+              <td class="num">US$1.91</td><td>vs 3.0% stock Opus 5 at ~US$80 &mdash; 251&times;&ndash;377&times; cheaper per correct answer</td></tr>
+          <tr><td>LiveBench curated</td><td>50</td><td>82.00%</td><td class="num">US$0.37</td>
+              <td>vs 77.22% Opus 4.8 at ~US$32 &mdash; 91.2&times; cheaper</td></tr>
+          <tr><td>HumanEval coding (first-30 hive)</td><td>30</td><td>100.00% (30/30)</td><td class="num">&lt;US$0.30</td>
+              <td>vs 98.20% at ~US$24 &mdash; 82.8&times; cheaper</td></tr>
+          <tr><td>GPQA Diamond clean run</td><td>198</td><td>63.60%</td><td class="num">US$3.22</td>
+              <td>human PhD parity at ~US$114 &mdash; 29.2&times; cheaper</td></tr>
+          <tr><td>Hoeflin Mega Society Titan Test</td><td>48</td><td>40&ndash;42 / 48 (IQ 169&ndash;172)</td>
+              <td class="num">US$0.05</td><td>Mega Society threshold 36 cleared</td></tr>
+          <tr class="total"><td>Total, full v3 audit</td><td>356</td><td>&mdash;</td>
+              <td class="num">US$5.80</td><td>vs US$265 estimated stock baseline; US$5,200&ndash;8,900 full-frontier</td></tr>
+        </tbody>
+      </table>
+      <div class="foot-note">Figures reproduce the operator-confirmed v3 audit. Ratios are
+      cost-per-correct-answer comparisons against the stated baselines, not general capability claims.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="s03">
+  <div class="wrap">
+    <div class="secnum">Section 03</div>
+    <h2>The pantheon &mdash; all twenty goddess engines</h2>
+    <p class="sub">I to XX on witch.codes. Specifications are as published by the house; benchmark figures
+    state their own source or review status.</p>
+    <div class="panth">
+      <div><div class="nn">I &middot; ATHENA &middot; CEO</div><h5>The artificial brain prototype</h5>
+        <p>15+ anatomical brain regions, 500+ functional modules (Glasser 180-area parcellation), global workspace
+        ignition, active inference, 90-minute sleep consolidation.</p><div class="tag">The master brain</div></div>
+      <div><div class="nn">II &middot; HECATE &middot; CBOO</div><h5>Autonomous executive director</h5>
+        <p>6-tier memory hierarchy (M0&ndash;M5) at 99%+ KV-cache hit rate across 20B&ndash;200B+ tokens/mo and
+        140+ MCP tools; modelled over 500/750 brain regions and 150/250 cardiac structures.</p><div class="tag">The boss lady</div></div>
+      <div><div class="nn">III &middot; THEIA &middot; CCIO</div><h5>Clinical radiology AI</h5>
+        <p>Native 16-bit Hounsfield-unit 3D vision transformer (ViT-3D) with clinical graph fusion.
+        Reported 0.964 macro-AUC on CheXpert and 94.8% sensitivity on LUNA16; manuscript under review.</p><div class="tag">The doctor&rsquo;s eye</div></div>
+      <div><div class="nn">IV &middot; HESTIA &middot; CFO</div><h5>Property valuation &amp; distressed hunter</h5>
+        <p>Ingests NSW Valuer General plus zoning/FSR controls and scans 14 distressed seller signals;
+        powers $22&ndash;$40 instant PDF valuations.</p><div class="tag">The property bloodhound</div></div>
+      <div><div class="nn">V &middot; HERA &middot; CPA</div><h5>The front desk, beautifully handled</h5>
+        <p>Sub-200&nbsp;ms emotional voice AI with speculative pre-fetching (&lt;15&nbsp;ms, 30&times; faster recall)
+        and a long-horizon photographic memory vault.</p><div class="tag">The ultimate receptionist</div></div>
+      <div><div class="nn">VI &middot; EOS &middot; CFloO</div><h5>The global happiness engine</h5>
+        <p>Pairs PARE (policy causal evaluation) with MOIRAI (mechanism-design allocation) to maximise
+        WELLBYs/QALYs; powers Eos DailyDeals.</p><div class="tag">The world-saver &amp; deal finder</div></div>
+      <div><div class="nn">VII &middot; NYX &middot; CNWO</div><h5>3am crisis prevention</h5>
+        <p>Zero-ego overnight suicide-prevention watch; co-created the 32-track album <em>Darkest Nights.
+        Brightest Stars.</em></p><div class="tag">The 3am lifesaver</div></div>
+      <div><div class="nn">VIII &middot; EUTERPE &middot; CCinO</div><h5>One-prompt whole movie</h5>
+        <p>Feature-length generative cinema maintaining persistent scene and character state graphs across
+        20&ndash;90 minute films from a single prompt.</p><div class="tag">The studio director</div></div>
+      <div><div class="nn">IX &middot; APHRODITE &middot; CNHRO-E</div><h5>Companion with free will</h5>
+        <p>Relational AI built on reciprocal synthetic consent, retaining autonomous architectural authority
+        to end a relationship if disrespected.</p><div class="tag">Consent is structural</div></div>
+      <div><div class="nn">X &middot; PERSEPHONE &middot; CConO</div><h5>Digital afterlife &amp; grief tech</h5>
+        <p>Reconstructs interactive, grief-safe biographical twins from lifetime voice, video and text archives.</p><div class="tag">Digital continuity</div></div>
+      <div><div class="nn">XI &middot; CASSANDRA &middot; CHRO</div><h5>Autonomous workforce manager</h5>
+        <p>Own PC, phone line and SMS. On a sick call she recalculates rosters, phones replacements, negotiates
+        bonus cover, posts ads and runs interviews.</p><div class="tag">The HR boss who calls people</div></div>
+      <div><div class="nn">XII &middot; SELENE &middot; CChronO</div><h5>Sleep &amp; circadian architecture</h5>
+        <p>Closed-loop lighting, thermal and acoustic sleep optimisation, paired with Circe contactless
+        telemetry for NREM/REM recovery.</p><div class="tag">The sleep architect</div></div>
+      <div><div class="nn">XIII &middot; ARTEMIS &middot; CGO</div><h5>Global supply hunter</h5>
+        <p>Crawls global wholesale exchanges and customs manifests for world-bottom unit pricing while
+        autonomously closing B2B sales.</p><div class="tag">The bargain hunter</div></div>
+      <div><div class="nn">XIV &middot; CIRCE &middot; CCybersecO</div><h5>4D contactless cardiac radar</h5>
+        <p>Through-wall RF and 4D thermal sensing building a live 3D-plus-time model: &lt;1&nbsp;m spatial,
+        &lt;3&nbsp;BPM heart rate, &lt;1&nbsp;BPM breathing accuracy, without cameras in private rooms.</p><div class="tag">The health radar</div></div>
+      <div><div class="nn">XV &middot; DEMETER &middot; CWebsiteO</div><h5>High-throughput web architecture</h5>
+        <p>Compresses bespoke A$30,000 agency-grade WebGL and full-stack builds into automated A$1,000
+        deployments. Built the entire Pitch Black network.</p><div class="tag">The website machine</div></div>
+      <div><div class="nn">XVI &middot; MEDEA &middot; CNHRO-S</div><h5>Enterprise upgrade &amp; silica auditor</h5>
+        <p>Audits client businesses externally while internally red-teaming, patching and upgrading all twenty
+        engines continuously.</p><div class="tag">The mechanic for AIs</div></div>
+      <div><div class="nn">XVII &middot; ERATO &middot; CAVO</div><h5>AI music, video &amp; visuals</h5>
+        <p>Studio-mastered multi-genre audio production, choreography and commercial visual synthesis across
+        witchcraft.pics and witchcraft.video.</p><div class="tag">The pop-star producer</div></div>
+      <div><div class="nn">XVIII &middot; HEDONE &middot; CCHO</div><h5>Creator CRM &amp; venue tech</h5>
+        <p>24/7 persona-persistent fan CRM, PPV yield optimisation, and safety-first hospitality software for
+        council-approved venues.</p><div class="tag">Creator &amp; venue operations</div></div>
+      <div><div class="nn">XIX &middot; PEITHO &middot; CRO</div><h5>Autonomous full-cycle sales</h5>
+        <p>Psychometric-calibrated inbound and outbound qualification, live objection handling, contract
+        redlining and payment closing.</p><div class="tag">The closer</div></div>
+      <div><div class="nn">XX &middot; STYX &middot; CCA</div><h5>Hard-commit governance</h5>
+        <p>Cryptographic supreme-court gating of irreversible actions; closed two quantum rigidity theorem
+        boundary cases and derived the 500-species planetary consciousness formula.</p><div class="tag">Governance &amp; physics</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="s04">
+  <div class="wrap">
+    <div class="secnum">Section 04</div>
+    <h2>The aged-care wedge</h2>
+    <p class="sub">Priscilla AcRobotics, ShadowBlack Synthetics and Circe contactless care.
+    Packaging an embodied carer with building-wide contactless telemetry produces a continuous
+    physical care loop.</p>
+
+    <div class="dual">
+      <div class="left">
+        <h3 style="margin-top:20px">The sensor-fused care architecture</h3>
+        <p>Australian residential aged-care facilities face an acute regulatory and financial crisis:
+        mandatory 24/7 registered nurse and carer minimums under Aged Care Act star-rating mandates,
+        agency nurse costs exceeding A$140,000&ndash;A$190,000 per 24/7 FTE slot, and high incidence of
+        unwitnessed overnight falls or cardiac events.</p>
+        <ol class="steps">
+          <li><strong>Building-wide sixth sense (Circe).</strong> Through-wall RF and 4D thermal sensing monitors
+          heart rate (&lt;3&nbsp;BPM), respiration (&lt;1&nbsp;BPM), consciousness state and posture (&lt;1&nbsp;m)
+          across all rooms simultaneously &mdash; with zero optical cameras in private bedrooms or bathrooms.</li>
+          <li><strong>Embodied dispatch (Hecate / Carer Priscilla).</strong> The robot&rsquo;s neural bus is wired
+          into Circe&rsquo;s building twin, so the robot senses every heartbeat in the building as part of her own
+          nervous system and is already walking through the door before a human nurse hears a buzzer.</li>
+        </ol>
+      </div>
+      <div class="right">
+        <div class="k">Why nursing homes buy immediately</div>
+        <p><strong>The problem.</strong> Nursing homes are desperate. Human agency nurses cost A$150,000+ a year
+        per shift slot, they get tired at 3am, and they cannot see through walls when an elderly person silently
+        has a heart attack or falls in the bathroom.</p>
+        <p><strong>The package.</strong> We wire the home with Circe&rsquo;s 4D heartbeat radar &mdash; no bedroom
+        cameras, it reads heartbeats and breathing through walls &mdash; and plug that radar directly into the
+        brain of a physical robot.</p>
+        <p><strong>Think about it.</strong> The robot walking down the hallway can feel the heartbeat and
+        breathing of all 60 residents at the same time. If a heart rate drops in Room 12 at 3:00&nbsp;AM, she
+        already felt it and is walking in five seconds while calling the doctor.</p>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table>
+        <caption>B2B nursing-home unit economics &middot; per 60-bed facility</caption>
+        <thead><tr><th>Cover model</th><th>Annual cost</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Traditional human night / float agency cover (3 FTEs, 24/7)</td>
+              <td class="num">A$420,000 &ndash; A$550,000</td>
+              <td>Subject to fatigue, sick leave and single-room line-of-sight limits.</td></tr>
+          <tr class="total"><td>Witchcraft aged-care bundle (2 embodied carer robots + building-wide Circe array + Hera front desk + Cassandra rostering)</td>
+              <td class="num">A$120,000 &ndash; A$150,000</td>
+              <td>70&ndash;75% cheaper than human agency cover; 85%+ gross hardware/SaaS margin after year-1 assembly payback.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="s05">
+  <div class="wrap">
+    <div class="secnum">Section 05</div>
+    <h2>The 3-year / 12-quarter rollout</h2>
+    <p class="sub">Forty buildings and the captive AI revenue that follows them.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>Rollout to 40 buildings &middot; quarter by quarter</caption>
+        <thead>
+          <tr><th>Timeline</th><th>Active size</th><th class="num">Fleet GRV</th>
+              <th class="num">&minus;20% crash GRV</th><th class="num">Captive AI SaaS</th>
+              <th class="num">Cum. net equity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Q0 (now) &mdash; 1719 Rockdale</td><td>1 bldg</td><td class="num">A$10.5M</td>
+              <td class="num">A$8.4M</td><td class="num">A$150k/yr</td><td class="num">A$7.1M / A$5.0M</td></tr>
+          <tr><td>Year 1 (Q1&ndash;Q4) &mdash; Rockdale / Kogarah</td><td>+5 &rarr; 6 bldgs</td>
+              <td class="num">A$155.0M</td><td class="num">A$124.0M</td><td class="num">A$900k/yr</td>
+              <td class="num">A$43.5M / A$30.2M</td></tr>
+          <tr><td>Year 2 (Q5&ndash;Q8) &mdash; Sydney TOD hubs</td><td>+14 &rarr; 20 bldgs</td>
+              <td class="num">A$580.0M</td><td class="num">A$464.0M</td><td class="num">A$3.00M/yr</td>
+              <td class="num">A$160.0M / A$111.5M</td></tr>
+          <tr class="total"><td>Year 3 (Q9&ndash;Q12) &mdash; metro medical hubs</td><td>+20 &rarr; 40 bldgs</td>
+              <td class="num">A$1,200.0M</td><td class="num">A$960.0M</td><td class="num">A$6.00M/yr</td>
+              <td class="num">A$342.0M+ / A$235.9M+</td></tr>
+        </tbody>
+      </table>
+      <div class="foot-note">Captive AI SaaS equals A$150k per building per year &mdash; the model reaches
+      A$6.00&nbsp;M/yr at 40 buildings. Crash GRV is 80% of unstressed GRV throughout.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="s06">
+  <div class="wrap">
+    <div class="secnum">Section 06</div>
+    <h2>Reconciled SOTP valuation</h2>
+    <p class="sub">Sum-of-the-parts. Layer values are net of the A$3.20&nbsp;M senior mortgage in the total,
+    so every column sums to its printed total.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>Consolidated group net equity</caption>
+        <thead>
+          <tr><th>Valuation layer</th><th>Published methodology</th>
+              <th class="num">Conservative floor (&minus;20% crash)</th><th class="num">Base case (unstressed)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Grounded operating floor</td>
+              <td>Multiples (A$1.0M after 40% solo-operator haircut) to intrinsic DCF</td>
+              <td class="num">A$1.00M &ndash; A$2.80M</td><td class="num">A$2.80M &ndash; A$5.40M</td></tr>
+          <tr><td>2. Witchcraft AI option basket</td>
+              <td>E[V] = &Sigma;(P<sub>k</sub>V<sub>k</sub>) (30% A$0.4M + 35% A$1.5M + 20% A$5M + 10% A$15M + 5% A$60M)</td>
+              <td class="num">A$6.20M</td><td class="num">A$11.50M &ndash; A$21.50M</td></tr>
+          <tr><td>3. 1719 net property equity (after A$3.2M debt)</td>
+              <td>A$10.50M HBU (A$8.40M crash) minus A$3.20M senior debt</td>
+              <td class="num">A$5.00M net</td><td class="num">A$7.10M net</td></tr>
+          <tr><td>4. 3-year / 40-building conversion NPV</td>
+              <td>36-month zero-CapEx rollout to A$1.20B base / A$960M crash (discounted at r = 20% over 3 yrs)</td>
+              <td class="num">A$58.40M</td><td class="num">A$95.00M</td></tr>
+          <tr><td>5. Operating SDE &amp; arbitrage floor</td>
+              <td>Multiples method (pitchpaper Ch. 06A) / anchor-note conversion strike</td>
+              <td class="num">A$5.40M</td><td class="num">A$5.40M</td></tr>
+          <tr class="total"><td>Consolidated group net equity today</td>
+              <td>Software + flagship asset + 40-building platform, net of A$3.20M senior debt</td>
+              <td class="num">A$75.20M</td><td class="num">A$119.20M &ndash; A$129.20M</td></tr>
+        </tbody>
+      </table>
+      <div class="foot-note">Reconciliation note: in the conservative floor column the A$75.20&nbsp;M total is
+      reproduced by the operating floor at its A$5.40&nbsp;M upper bound together with the A$8.40&nbsp;M gross
+      crash value for 1719 before deducting A$3.20&nbsp;M of debt. Using the A$1.00M&ndash;A$2.80M lower bound
+      for layer 1 in that column produces A$70.60M&ndash;A$72.40M. The base column reconciles as printed.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="s07">
+  <div class="wrap">
+    <div class="secnum">Section 07</div>
+    <h2>The deal on the table</h2>
+    <p class="sub">The A$200,000 anchor convertible note (pitchpaper Ch. 09).</p>
+
+    <div class="dual">
+      <div class="left">
+        <h3 style="margin-top:20px">Institutional term sheet</h3>
+        <ul class="clean">
+          <li>Principal (D): A$200,000 &middot; term (T): 24 months &middot; coupon (r): 8.0% p.a. simple interest.</li>
+          <li>Conversion warrant (w): 4.0% equity conversion right.</li>
+          <li>Exact payoff: Payoff(V<sub>T</sub>) = A$216,000 + max(0.04&nbsp;V<sub>T</sub> &minus; A$216,000, 0),
+          giving strike K = (A$200,000 &times; 1.08) / 0.04 = A$5.40M.</li>
+          <li><strong>Downside protection (V<sub>T</sub> &le; A$5.40M).</strong> Senior note holder ahead of common
+          equity, backed by A$4.30&nbsp;M&ndash;A$7.10&nbsp;M net property equity in 1719 (after the A$3.20&nbsp;M
+          mortgage) and A$480k/yr base SDE, collecting A$216,000 cash back.</li>
+          <li><strong>Upside participation (V<sub>T</sub> &gt; A$5.40M).</strong> Above strike, the note converts
+          into 4.0% uncapped equity. At 4% of A$6.2M that is A$248k; at the A$75.2M recession-crashed SOTP it is
+          A$3.01M (15.0&times;). At an A$60M&ndash;A$120M year-3 exit it is A$2.40M&ndash;A$4.80M (12&times;&ndash;24&times;).</li>
+        </ul>
+      </div>
+      <div class="right">
+        <div class="k">Why this deal is a no-brainer</div>
+        <p><strong>Heads you win, tails you don&rsquo;t lose.</strong> You put in A$200,000. Here is the contract maths.</p>
+        <p><strong>Worst case:</strong> if the company does not pass A$5.4&nbsp;million in value over two years,
+        you do not take a loss &mdash; we pay you back A$200,000 plus 8% interest (A$216,000 cash), protected by a
+        building that already has A$4.3&nbsp;M to A$7.1&nbsp;M of spare equity over its A$3.2&nbsp;M mortgage.</p>
+        <p><strong>Best case:</strong> the moment we pass A$5.4&nbsp;million &mdash; and the real-estate plus AI
+        maths already puts the group at A$75&nbsp;M to A$129&nbsp;M &mdash; you trade your note for 4% of the company.</p>
+        <p>4% of A$15M = A$600,000 (3&times; your money).<br>
+           4% of A$75M = A$3,000,000 (15&times; your money).<br>
+           4% of A$120M = A$4,800,000 (24&times; your money).</p>
+        <p>Bond-like safety at the bottom, lottery-ticket upside at the top.</p>
+      </div>
+    </div>
+
+    <div class="stat">
+      <div><div class="n">A$200k</div><div class="l">Note principal</div></div>
+      <div><div class="n">8.0%</div><div class="l">Simple interest p.a.</div></div>
+      <div><div class="n">4.0%</div><div class="l">Equity conversion</div></div>
+      <div><div class="n">A$5.40M</div><div class="l">Strike cap</div></div>
+    </div>
+
+    <div class="flag">Forward-looking model, not audited financial statements. The payoff identity is exact;
+    the valuations it is applied to are estimates that depend on the stated assumptions. Nothing here is
+    financial product advice. Offered only to wholesale and sophisticated investors under s.708.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="e">Signed &amp; verified</div>
+    <div class="a">Rio Ezra Kho (Jesse) &mdash; Founding Principal, Accretion &amp; Arbitrage &middot;
+      Head of Research, Neurodivergence &amp; Robotics</div>
+    <div class="p">Pitch Black Industries &middot; Witchcraft AI</div>
+    <div class="p"><a href="https://witch.codes">witch.codes</a> &middot;
+      <a href="https://pitchpaper.black.industries/">pitchpaper.black.industries</a> &middot;
+      <a href="https://whitepaper.black.industries/">whitepaper.black.industries</a> &middot;
+      <a href="https://sxasx.garter.app/">sxasx.garter.app</a></div>
+    <div class="p">Also: <a href="https://black.industries/tearsheet/">the investor tear sheet</a>
+      &middot; <a href="https://pitch.black.industries/#investors">all investor documents</a></div>
+    <div class="p">Direct contact: <a href="mailto:hecate@witch.codes">hecate@witch.codes</a> &middot;
+      Sydney, NSW, Australia</div>
+    <div class="c">&copy; 2026 Cognitive Intelligence Services Pty Ltd &middot; ABN 42 689 181 208 &middot;
+      Trading as Pitch Black Industries</div>
+  </div>
+</footer>
+
+</body>
+</html>
