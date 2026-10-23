@@ -199,3 +199,24 @@ mounts and `pbi-world-on` is set. `elevenlabs-convai` is injected. IntersectionO
 > `Runtime.evaluate` at 5s, so a loop over 26 slides with a wait inside it times out. Scroll in one
 > call, wait in the host language, read in the next. A false-negative here would have sent someone
 > chasing a "broken fade" that does not exist.
+
+
+## Regression found and fixed: the doorway slide was transparent
+
+Adding a slide to this deck is not purely additive. The house design is *"two opaque black slides
+before the sky; stars appear on slide 3"* (`#pbi-profile-intro`), while `_pbi/world.css` contains
+`html.pbi-world-on .slide { background-color: transparent }` so the 3D sky can show through. `#void`
+and `#profile` are re-forced opaque by that block **by id**.
+
+The doorway slide was inserted *between* those two, and was not in the opaque list, so it rendered
+transparent over the live animated starfield — measured `backgroundColor: rgba(0,0,0,0)` against
+`rgb(0,0,0)` on both neighbours. Visually it read as a broken/see-through slide; on a confidential
+documents page that is the wrong aesthetic and it broke the intended sequence.
+
+**Rule for this deck: a new slide added anywhere before `#hero` must be added to the opaque-black
+set (`#void, #profile, ...`) or it will inherit transparency from `world.css`.** The fix set
+`background-color: #000 !important; z-index: 6` on `#investors`, matching its neighbours exactly, and
+suppressed the `world.css` radial vignette on that slide.
+
+Verified after the fix: `#void`, `#investors` and `#profile` all `rgb(0,0,0)` at `z-index: 6`;
+`#hero` transparent at `auto`; slide order `void -> investors -> profile -> hero` unchanged.

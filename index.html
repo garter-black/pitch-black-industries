@@ -874,6 +874,16 @@
        vertical clipping on slides 5 (index), 6 (ecosystem), 11 (foundation),
        22 (gallery) and 25 (RKJ) that overflow their 100dvh box. */
     #investors .content { opacity: 1; transform: none; text-shadow: none; max-width: 1040px; width: 100%; }
+    /* REGRESSION FIX (24 Oct 2026): the deck's design is "two opaque black slides
+       before the sky; stars appear on slide 3" (see #pbi-profile-intro above).
+       world.css sets `html.pbi-world-on .slide { background-color: transparent }`,
+       and #void/#profile are re-forced opaque by the pbi-profile-intro block. The
+       doorway slide was inserted INSIDE that pair, so without this it rendered
+       transparent over the live animated starfield - measured backgroundColor
+       rgba(0,0,0,0) against rgb(0,0,0) on its neighbours. The doorway is a
+       confidential-documents slide and must match #void/#profile exactly. */
+    #investors, html.pbi-world-on #investors { background-color: #000 !important; z-index: 6; }
+    #investors .content::before { content: none; }
     .pbi-menu--docs { margin-top: 1.6rem; }
     .pbi-menu--docs li { grid-template-columns: 2.1rem 1fr auto; row-gap: .45rem; }
     .pbi-menu--docs .t { font-size: 1.02rem; }
